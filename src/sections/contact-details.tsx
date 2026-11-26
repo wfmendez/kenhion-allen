@@ -32,7 +32,7 @@ export function ContactDetails() {
               <Icon name={item.icon} />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-xs font-bold tracking-[0.16em] text-fg-subtle uppercase">
+              <p className="font-display text-xs font-bold tracking-label text-fg-subtle uppercase">
                 {item.title}
               </p>
               {item.href ? (

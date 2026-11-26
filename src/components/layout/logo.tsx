@@ -35,7 +35,7 @@ export function Logo({
           {siteConfig.name}
         </span>
         {showSlogan ? (
-          <span className="mt-1 font-display text-[0.6rem] font-bold tracking-[0.3em] text-fg-muted uppercase">
+          <span className="mt-1 font-display text-2xs font-bold tracking-label text-fg-muted uppercase">
             {siteConfig.slogan}
           </span>
         ) : null}

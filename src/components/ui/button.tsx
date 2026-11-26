@@ -6,7 +6,7 @@ export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger' | 'whatsa
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-display font-bold uppercase tracking-[0.12em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-full font-display font-bold uppercase tracking-button transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50';
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-gold text-ink hover:bg-gold-light',
@@ -19,7 +19,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'min-h-9 px-4 text-[0.68rem]',
+  sm: 'min-h-9 px-4 text-2xs',
   md: 'min-h-11 px-6 text-xs',
   lg: 'min-h-13 px-8 text-sm',
   icon: 'size-11 p-0',

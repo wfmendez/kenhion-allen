@@ -37,7 +37,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const [products, collections] = await Promise.all([getProducts(), getCollections()]);
 
   return (
-    <html lang="es" className={fontVariables}>
+    // data-scroll-behavior: Next desactiva el scroll suave de globals.css al cambiar de ruta.
+    <html lang="es" className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={storeJsonLd()} />
         <ToastProvider>

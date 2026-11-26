@@ -59,7 +59,7 @@ export function SearchButton() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="¿Qué estás buscando?"
               autoFocus
-              className="w-full rounded-full border border-line bg-ink py-3.5 pr-4 pl-12 text-base placeholder:text-fg-subtle focus:border-gold focus:outline-none"
+              className="w-full rounded-full border border-line-strong bg-ink py-3.5 pr-4 pl-12 text-base transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none"
             />
           </label>
         </form>

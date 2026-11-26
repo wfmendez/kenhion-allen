@@ -9,6 +9,7 @@
   --color-surface: #141416;
   --color-surface-raised: #1c1c1f;
   --color-line: #2c2c31;
+  --color-line-strong: #6b6b73;
   --color-fg: #f5f5f4;
   --color-fg-muted: #a8a8b0;
   --color-fg-subtle: #8a8a93;
@@ -29,10 +30,24 @@
   /* Provisional: Great Vibes. Se reemplaza por Sloop Script Pro al tener la licencia. */
   --font-script: var(--font-brand-script), cursive;
 
+  /* Escala micro: 11px es el mínimo legible para etiquetas en mayúsculas. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* Tracking con nombre para la tipografía display en mayúsculas. */
+  --tracking-button: 0.12em;
+  --tracking-label: 0.18em;
+  --tracking-eyebrow: 0.28em;
+  /* Titulares display en mayúsculas (H1/H2): apenas abiertos. */
+  --tracking-display: 0.03em;
+
   --radius-card: 0.75rem;
 
   --shadow-gold: 0 0 0 1px rgb(212 175 55 / 0.35), 0 12px 32px -12px rgb(212 175 55 / 0.35);
   --shadow-panel: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+  /* Anillo de foco de los campos (se suma al borde dorado). */
+  --shadow-focus:
+    0 0 0 1px var(--color-gold), 0 0 0 4px color-mix(in oklab, var(--color-gold) 28%, transparent);
 
   --animate-fade-in: fade-in 180ms ease-out;
   --animate-slide-in-right: slide-in-right 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,10 +111,50 @@
   -webkit-box-decoration-break: clone;
 }
 
+/*
+ * Sobre el rojo de marca el anillo dorado no llega a 3:1 (2.27:1): el foco pasa a blanco.
+ * Se aplica al contenedor rojo y lo heredan todos sus controles.
+ */
+@utility on-red {
+  --focus-color: var(--color-on-accent);
+}
+
+/* Título de panel (resúmenes, pasos del checkout): display dorado en mayúsculas. */
+@utility panel-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
 @layer base {
   html {
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
+    /* El header es sticky (h-18 = 72px): el foco y los anclajes no deben quedar debajo (WCAG 2.4.11). */
+    scroll-padding-top: 6rem;
+    /* Reserva el hueco de la barra: la página no salta al bloquear el scroll con la cesta abierta. */
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-line-strong) var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {
@@ -111,11 +166,13 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-gold;
+    outline: 2px solid var(--focus-color, var(--color-gold));
+    outline-offset: 2px;
   }
 
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.7);
+    /* ink al 72 %: oscurece el fondo (incluida la top bar roja) y lo desenfoca. */
+    background: rgb(10 10 11 / 0.72);
     backdrop-filter: blur(4px);
   }
 

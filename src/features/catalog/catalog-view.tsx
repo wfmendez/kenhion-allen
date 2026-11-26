@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
 import { SizeGuideButton } from '@/features/size-guide/size-guide-button';
 import { ProductGrid } from '@/features/product/product-card';
@@ -56,7 +57,7 @@ export function CatalogView({
                     href={`${tab.href}${buildCatalogQuery(filters)}`}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-[0.7rem] font-bold tracking-[0.16em] uppercase transition-colors',
+                      'inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-2xs font-bold tracking-label uppercase transition-colors',
                       active
                         ? 'border-gold bg-gold text-ink'
                         : 'border-line text-fg-muted hover:border-gold/60 hover:text-fg',
@@ -65,7 +66,7 @@ export function CatalogView({
                     {tab.label}
                     <span
                       className={cn(
-                        'rounded-full px-1.5 text-[0.6rem]',
+                        'rounded-full px-1.5 text-2xs',
                         active ? 'bg-ink/15' : 'bg-surface-raised',
                       )}
                     >
@@ -100,7 +101,7 @@ export function CatalogView({
               name="q"
               defaultValue={filters.query}
               placeholder="Buscar: short, franela, conjunto…"
-              className="w-full rounded-full border border-line bg-ink py-2.5 pr-4 pl-11 text-sm placeholder:text-fg-subtle focus:border-gold focus:outline-none"
+              className="w-full rounded-full border border-line-strong bg-ink py-2.5 pr-4 pl-11 text-sm transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none"
             />
           </label>
         </form>
@@ -125,7 +126,7 @@ export function CatalogView({
           })}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <SortSelect
             basePath={basePath}
             filters={filters}
@@ -149,16 +150,19 @@ export function CatalogView({
       {results.length > 0 ? (
         <ProductGrid products={results} collections={collections} priorityCount={4} />
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-card border border-line bg-surface px-6 py-16 text-center">
-          <Icon name="search" size={36} className="text-gold" />
-          <p className="font-display font-bold">No encontramos coincidencias</p>
-          <p className="text-sm text-fg-muted">Prueba con otra palabra o quita los filtros.</p>
-          {hasFilters ? (
-            <ButtonLink href={basePath} variant="outline">
-              Quitar filtros
-            </ButtonLink>
-          ) : null}
-        </div>
+        <EmptyState
+          icon="search"
+          title="No encontramos coincidencias"
+          action={
+            hasFilters ? (
+              <ButtonLink href={basePath} variant="outline">
+                Quitar filtros
+              </ButtonLink>
+            ) : null
+          }
+        >
+          Prueba con otra palabra o quita los filtros.
+        </EmptyState>
       )}
     </div>
   );

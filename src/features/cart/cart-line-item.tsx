@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@/components/ui/icon';
+import { controlClasses, SelectChevron } from '@/components/ui/field';
 import { Price } from '@/components/ui/price';
 import { SIZES, type Size } from '@/config/business';
 import { QuantityPicker } from '@/features/product/quantity-picker';
@@ -67,17 +68,23 @@ export function CartLineItem({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-2 text-xs text-fg-muted">
             Talla
-            <select
-              value={line.size}
-              onChange={(e) => changeSize(line.lineId, e.target.value as Size)}
-              className="rounded-md border border-line bg-surface px-2 py-1 font-display font-bold text-fg focus:border-gold focus:outline-none"
-            >
-              {SIZES.filter((s) => product.sizes.includes(s)).map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
+            <span className="relative">
+              <select
+                value={line.size}
+                onChange={(e) => changeSize(line.lineId, e.target.value as Size)}
+                className={controlClasses({
+                  size: 'sm',
+                  className: 'appearance-none font-display font-bold',
+                })}
+              >
+                {SIZES.filter((s) => product.sizes.includes(s)).map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <SelectChevron size={14} className="right-2.5" />
+            </span>
           </label>
           <QuantityPicker
             size="sm"

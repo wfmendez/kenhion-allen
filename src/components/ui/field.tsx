@@ -1,8 +1,44 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { Icon } from './icon';
 
-const control =
-  'w-full rounded-lg border border-line bg-surface px-4 py-3 text-fg placeholder:text-fg-subtle transition-colors focus:border-gold focus:outline-none aria-invalid:border-red';
+const controlBase =
+  'border border-line-strong bg-ink text-fg transition-[border-color,box-shadow] hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none aria-invalid:border-red-light';
+
+const controlSizes = {
+  /** Campos de formulario. */
+  md: 'w-full rounded-lg px-4 py-3 placeholder:text-fg-subtle',
+  /** Selects compactos en línea (talla en la cesta). Deja sitio al chevron a la derecha. */
+  sm: 'h-8 rounded-full pr-8 pl-3 text-xs',
+  /** Píldora con etiqueta display (Ordenar del catálogo). Deja sitio al chevron a la derecha. */
+  pill: 'rounded-full py-2 pr-9 pl-4 font-display text-2xs font-bold tracking-label uppercase',
+} as const;
+
+/**
+ * Clases de los controles de formulario: borde `line-strong` (3:1 frente al fondo, WCAG 1.4.11),
+ * fondo hundido en negro y anillo de foco dorado. `className` solo debe añadir clases que no
+ * choquen con las de la base (cn no fusiona clases de Tailwind).
+ */
+export function controlClasses({
+  size = 'md',
+  className,
+}: { size?: keyof typeof controlSizes; className?: string } = {}) {
+  return cn(controlBase, controlSizes[size], className);
+}
+
+/** Flecha de los selects nativos con `appearance-none`. Va dentro de un contenedor `relative`. */
+export function SelectChevron({ size = 18, className }: { size?: number; className?: string }) {
+  return (
+    <Icon
+      name="chevronDown"
+      size={size}
+      className={cn(
+        'pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-gold',
+        className,
+      )}
+    />
+  );
+}
 
 interface FieldShellProps {
   label: string;
@@ -12,7 +48,10 @@ interface FieldShellProps {
   className?: string;
 }
 
-/** Envoltura accesible: asocia label, ayuda y error con el control. */
+/**
+ * Envoltura accesible: asocia label, ayuda y error con el control. El error no es `role="alert"`:
+ * queda enlazado con aria-describedby y aria-invalid, y el formulario lo anuncia en un resumen.
+ */
 export function Field({ label, hint, error, children, className }: FieldShellProps) {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
@@ -24,13 +63,14 @@ export function Field({ label, hint, error, children, className }: FieldShellPro
         {label}
       </label>
       {children({ id, describedBy })}
-      {hint && !error ? (
+      {hint ? (
         <p id={hintId} className="text-xs text-fg-subtle">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} role="alert" className="text-xs font-medium text-red-light">
+        <p id={errorId} className="flex items-center gap-1.5 text-xs font-medium text-red-light">
+          <Icon name="alert" size={14} className="shrink-0" />
           {error}
         </p>
       ) : null}
@@ -52,7 +92,7 @@ export function Input({
           id={id}
           aria-describedby={describedBy}
           aria-invalid={error ? true : undefined}
-          className={control}
+          className={controlClasses()}
           {...props}
         />
       )}
@@ -75,7 +115,7 @@ export function Textarea({
           aria-describedby={describedBy}
           aria-invalid={error ? true : undefined}
           rows={3}
-          className={cn(control, 'resize-y')}
+          className={controlClasses({ className: 'resize-y' })}
           {...props}
         />
       )}
@@ -101,20 +141,27 @@ export function Select({
   return (
     <Field label={label} hint={hint} error={error} className={className}>
       {({ id, describedBy }) => (
-        <select
-          id={id}
-          aria-describedby={describedBy}
-          aria-invalid={error ? true : undefined}
-          className={cn(control, 'appearance-none')}
-          {...props}
-        >
-          {placeholder ? <option value="">{placeholder}</option> : null}
-          {options.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            id={id}
+            aria-describedby={describedBy}
+            aria-invalid={error ? true : undefined}
+            className={controlClasses({
+              // Mientras la opción vacía está elegida, el texto se ve como placeholder.
+              className:
+                "appearance-none pr-11 [&:has(option[value='']:checked)]:text-fg-subtle [&>option]:text-fg",
+            })}
+            {...props}
+          >
+            {placeholder ? <option value="">{placeholder}</option> : null}
+            {options.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+          <SelectChevron />
+        </div>
       )}
     </Field>
   );

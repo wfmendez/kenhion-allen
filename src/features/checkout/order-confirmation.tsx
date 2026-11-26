@@ -3,6 +3,8 @@
 import { useState, useSyncExternalStore } from 'react';
 import { BrandEmblem } from '@/components/layout/brand-emblem';
 import { Button, ButtonLink } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Eyebrow } from '@/components/ui/eyebrow';
 import { Icon } from '@/components/ui/icon';
 import { useToast } from '@/components/ui/toast';
 import { siteConfig } from '@/config/site';
@@ -32,15 +34,14 @@ export function OrderConfirmation() {
 
   if (order === null) {
     return (
-      <div className="flex flex-col items-center gap-5 rounded-card border border-line bg-surface px-6 py-20 text-center">
-        <Icon name="alert" size={40} className="text-gold" />
-        <p className="font-display text-lg font-bold">No encontramos un pedido reciente</p>
-        <p className="max-w-md text-fg-muted">
-          Por privacidad, el pedido solo se conserva en la pestaña donde lo confirmaste. Si ya lo
-          enviaste por WhatsApp, no necesitas hacer nada más.
-        </p>
-        <ButtonLink href={shopPath}>Ir a la tienda</ButtonLink>
-      </div>
+      <EmptyState
+        icon="alert"
+        title="No encontramos un pedido reciente"
+        action={<ButtonLink href={shopPath}>Ir a la tienda</ButtonLink>}
+      >
+        Por privacidad, el pedido solo se conserva en la pestaña donde lo confirmaste. Si ya lo
+        enviaste por WhatsApp, no necesitas hacer nada más.
+      </EmptyState>
     );
   }
 
@@ -92,9 +93,7 @@ function ConfirmedOrder({ order }: { order: Order }) {
       <section className="flex flex-col gap-8 rounded-card border border-gold/40 bg-surface p-6 sm:p-10">
         <div className="flex flex-col items-center gap-3 text-center">
           <BrandEmblem className="h-16 w-14 text-gold" />
-          <p className="font-display text-[0.7rem] font-bold tracking-[0.3em] text-gold uppercase">
-            Pedido registrado
-          </p>
+          <Eyebrow align="center">Pedido registrado</Eyebrow>
           <p className="font-display text-3xl font-extrabold">{order.number}</p>
           <p className="text-fg-muted">
             ¡Gracias, {order.customer.name.split(' ')[0]}! Completa estos pasos para confirmar tu
@@ -147,9 +146,7 @@ function ConfirmedOrder({ order }: { order: Order }) {
       </section>
 
       <aside className="flex h-fit flex-col gap-4 rounded-card border border-line bg-surface p-6 text-sm">
-        <h2 className="font-display text-xs font-bold tracking-[0.2em] text-gold uppercase">
-          Resumen
-        </h2>
+        <h2 className="panel-title">Resumen</h2>
         <ul className="flex flex-col divide-y divide-line">
           {order.items.map((item) => (
             <li
@@ -173,7 +170,7 @@ function ConfirmedOrder({ order }: { order: Order }) {
           </p>
         ) : null}
         <p className="flex items-baseline justify-between border-t border-line pt-3">
-          <span className="font-display text-xs font-bold tracking-[0.2em] uppercase">Total</span>
+          <span className="font-display text-xs font-bold tracking-label uppercase">Total</span>
           <span className="font-display text-2xl font-extrabold text-gold">
             {formatUSD(order.totals.totalCents)}
           </span>

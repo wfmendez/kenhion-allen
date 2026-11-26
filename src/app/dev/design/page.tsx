@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Price } from '@/components/ui/price';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { WHOLESALE_PERCENT } from '@/config/business';
 import { siteConfig } from '@/config/site';
 import { aboutCopy } from '@/data/copy';
 import { ProductGrid } from '@/features/product/product-card';
@@ -55,7 +56,7 @@ export default async function DesignSystemPage() {
         </p>
         <div className="rounded-card border border-line bg-surface p-10 text-center">
           <p className="text-gold-gradient font-script text-6xl sm:text-7xl">{siteConfig.slogan}</p>
-          <p className="mt-3 text-xs tracking-[0.3em] text-fg-subtle uppercase">
+          <p className="mt-3 text-xs tracking-eyebrow text-fg-subtle uppercase">
             Eslogan oficial, fuente script
           </p>
         </div>
@@ -93,7 +94,7 @@ export default async function DesignSystemPage() {
             <p className="font-display text-4xl font-extrabold tracking-tight">
               Colección KA ELITE
             </p>
-            <p className="font-display text-xs font-bold tracking-[0.3em] text-gold uppercase">
+            <p className="font-display text-xs font-bold tracking-eyebrow text-gold uppercase">
               Compresión
             </p>
           </Specimen>
@@ -106,7 +107,7 @@ export default async function DesignSystemPage() {
       <Block title="Botones">
         <div className="flex flex-wrap items-center gap-3">
           <Button>Añadir a la cesta</Button>
-          <Button variant="outline">Pedir al mayor −15%</Button>
+          <Button variant="outline">Pedir al mayor −{WHOLESALE_PERCENT}%</Button>
           <Button variant="ghost">Ver detalle</Button>
           <Button variant="danger">Eliminar</Button>
           <Button variant="whatsapp">
@@ -132,7 +133,7 @@ export default async function DesignSystemPage() {
           <Badge>KA Elite</Badge>
           <Badge tone="red">Oferta</Badge>
           <Badge tone="neutral">Unisex</Badge>
-          <Badge tone="success">15% al mayor aplicado</Badge>
+          <Badge tone="success">{WHOLESALE_PERCENT}% al mayor aplicado</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Price cents={3500} size="lg" />
@@ -159,7 +160,7 @@ export default async function DesignSystemPage() {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-6">
-      <h2 className="border-b border-line pb-3 font-display text-xs font-bold tracking-[0.3em] text-gold uppercase">
+      <h2 className="border-b border-line pb-3 font-display text-xs font-bold tracking-eyebrow text-gold uppercase">
         {title}
       </h2>
       {children}
@@ -180,7 +181,7 @@ function Swatch({ className, children }: { className: string; children: ReactNod
 function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2 border-b border-line pb-6 last:border-0 last:pb-0">
-      <span className="text-xs tracking-[0.2em] text-fg-subtle uppercase">{label}</span>
+      <span className="text-xs tracking-label text-fg-subtle uppercase">{label}</span>
       {children}
     </div>
   );

@@ -26,7 +26,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 quality={PHOTO_QUALITY}
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute inset-0 grid place-items-center bg-ink/60 font-display text-[0.7rem] font-bold tracking-[0.2em] text-gold uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute inset-0 grid place-items-center bg-ink/60 font-display text-2xs font-bold tracking-label text-gold uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 Ampliar
               </span>
             </button>

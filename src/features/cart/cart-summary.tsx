@@ -1,11 +1,10 @@
-import { WHOLESALE } from '@/config/business';
+import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { cn } from '@/lib/cn';
 import { formatUSD } from '@/lib/money';
 import { describeQuantity, type CartTotals } from './pricing';
 
 /** Barra de progreso hacia el descuento al mayor. */
 export function WholesaleProgress({ totals }: { totals: CartTotals }) {
-  const pct = Math.round(WHOLESALE.rate * 100);
   const progress = Math.min(1, totals.wholesalePieces / WHOLESALE.minQty);
   return (
     <div
@@ -17,13 +16,13 @@ export function WholesaleProgress({ totals }: { totals: CartTotals }) {
       <p className={totals.isWholesale ? 'text-success' : 'text-fg-muted'}>
         {totals.isWholesale ? (
           <>
-            <strong>¡Precio al mayor activado!</strong> Tienes {pct}% de descuento.
+            <strong>¡Precio al mayor activado!</strong> Tienes {WHOLESALE_PERCENT}% de descuento.
           </>
         ) : (
           <>
             Añade <strong className="text-gold">{totals.itemsToWholesale}</strong>{' '}
             {totals.itemsToWholesale === 1 ? 'pieza' : 'piezas'} más y obtén{' '}
-            <strong className="text-gold">{pct}% al mayor</strong>.
+            <strong className="text-gold">{WHOLESALE_PERCENT}% al mayor</strong>.
           </>
         )}
       </p>
@@ -48,7 +47,6 @@ export function WholesaleProgress({ totals }: { totals: CartTotals }) {
 }
 
 export function CartTotalsList({ totals }: { totals: CartTotals }) {
-  const pct = Math.round(WHOLESALE.rate * 100);
   return (
     <dl className="flex flex-col gap-2 text-sm">
       <div className="flex justify-between text-fg-muted">
@@ -57,12 +55,12 @@ export function CartTotalsList({ totals }: { totals: CartTotals }) {
       </div>
       {totals.isWholesale ? (
         <div className="flex justify-between text-success">
-          <dt>Descuento al mayor ({pct}%)</dt>
+          <dt>Descuento al mayor ({WHOLESALE_PERCENT}%)</dt>
           <dd>−{formatUSD(totals.discountCents)}</dd>
         </div>
       ) : null}
       <div className="mt-2 flex items-baseline justify-between border-t border-line pt-3">
-        <dt className="font-display text-xs font-bold tracking-[0.2em] uppercase">Total</dt>
+        <dt className="font-display text-xs font-bold tracking-label uppercase">Total</dt>
         <dd className="font-display text-2xl font-extrabold text-gold">
           {formatUSD(totals.totalCents)} <span className="text-xs text-fg-subtle">USD</span>
         </dd>

@@ -53,7 +53,7 @@ export function ProductCard({
         </Badge>
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
-        <p className="flex items-center justify-between gap-2 font-display text-[0.62rem] font-bold tracking-[0.2em] text-fg-subtle uppercase">
+        <p className="flex items-center justify-between gap-2 font-display text-2xs font-bold tracking-label text-fg-subtle uppercase">
           {/* En móvil la colección ya se lee en la insignia de la foto. */}
           <span className="hidden truncate sm:inline">
             {collection?.name ?? product.collection}

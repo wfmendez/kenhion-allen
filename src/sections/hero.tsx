@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/button';
+import { Eyebrow } from '@/components/ui/eyebrow';
 import { BrandEmblem } from '@/components/layout/brand-emblem';
-import { WHOLESALE } from '@/config/business';
+import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { siteConfig } from '@/config/site';
 import { homeCopy } from '@/data/copy';
 import { heroImage } from '@/data/gallery';
@@ -9,7 +10,6 @@ import { PHOTO_QUALITY } from '@/lib/images';
 import { shopPath } from '@/lib/routes';
 
 export function Hero() {
-  const pct = Math.round(WHOLESALE.rate * 100);
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div
@@ -18,15 +18,14 @@ export function Hero() {
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
         <div className="flex flex-col items-start gap-6">
-          <p className="flex items-center gap-3 font-display text-[0.7rem] font-bold tracking-[0.3em] text-gold uppercase">
-            <span aria-hidden className="h-px w-10 bg-red" />
+          <Eyebrow>
             {siteConfig.location.city}, {siteConfig.location.country}
-          </p>
+          </Eyebrow>
           <h1 className="text-gold-gradient font-script text-6xl leading-[1.1] sm:text-7xl lg:text-8xl">
             {siteConfig.slogan}
           </h1>
           <div className="flex max-w-lg flex-col gap-2">
-            <p className="font-display text-sm font-bold tracking-[0.2em] text-fg uppercase">
+            <p className="font-display text-sm font-bold tracking-label text-fg uppercase">
               {homeCopy.collectionTitle}
             </p>
             <p className="text-lg text-fg-muted">{homeCopy.collectionText}</p>
@@ -40,7 +39,7 @@ export function Hero() {
             </ButtonLink>
           </div>
           <p className="text-sm text-fg-subtle">
-            <span className="text-gold">{pct}% de descuento al mayor</span> comprando{' '}
+            <span className="text-gold">{WHOLESALE_PERCENT}% de descuento al mayor</span> comprando{' '}
             {WHOLESALE.minQty} piezas o más.
           </p>
         </div>
@@ -61,7 +60,7 @@ export function Hero() {
           </div>
           <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-card border border-gold/40 bg-ink/90 px-5 py-4 backdrop-blur sm:-left-8">
             <BrandEmblem className="h-10 w-8 text-gold" />
-            <span className="font-display text-[0.65rem] font-bold tracking-[0.2em] text-fg uppercase">
+            <span className="font-display text-2xs font-bold tracking-label text-fg uppercase">
               Colección
               <br />
               <span className="text-gold">KA ELITE</span>

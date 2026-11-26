@@ -34,7 +34,7 @@ export function Header({ actions }: { actions?: ReactNode }) {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'relative px-3 py-2 font-display text-[0.7rem] font-bold tracking-[0.16em] uppercase transition-colors',
+                      'relative px-3 py-2 font-display text-2xs font-bold tracking-label uppercase transition-colors',
                       active ? 'text-gold' : 'text-fg-muted hover:text-fg',
                     )}
                   >
@@ -74,7 +74,7 @@ export function Header({ actions }: { actions?: ReactNode }) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'flex items-center justify-between py-4 font-display text-sm font-bold tracking-[0.16em] uppercase',
+                      'flex items-center justify-between py-4 font-display text-sm font-bold tracking-label uppercase',
                       active ? 'text-gold' : 'text-fg',
                     )}
                   >

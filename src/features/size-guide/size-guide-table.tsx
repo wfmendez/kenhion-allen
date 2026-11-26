@@ -6,7 +6,7 @@ export function SizeGuideTable() {
       <div className="overflow-x-auto rounded-card border border-line">
         <table className="w-full min-w-[520px] text-left text-sm">
           <caption className="sr-only">Medidas por talla en centímetros</caption>
-          <thead className="bg-surface font-display text-[0.65rem] tracking-[0.16em] text-gold uppercase">
+          <thead className="bg-surface font-display text-2xs tracking-label text-gold uppercase">
             <tr>
               <th scope="col" className="px-4 py-3">
                 Talla

@@ -31,7 +31,7 @@ export function SizeSelector({
           key={size}
           className={cn(
             'grid cursor-pointer place-items-center rounded-full border font-display font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold',
-            compact ? 'h-8 w-full text-[0.68rem]' : 'size-11 text-xs',
+            compact ? 'h-8 w-full text-2xs' : 'size-11 text-xs',
             value === size
               ? 'border-gold bg-gold text-ink'
               : 'border-line text-fg-muted hover:border-gold/60 hover:text-fg',

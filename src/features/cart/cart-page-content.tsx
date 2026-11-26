@@ -1,6 +1,7 @@
 'use client';
 
 import { Button, ButtonLink } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
 import { shippingSummary } from '@/data/shipping';
 import { WhatsAppCheckoutButton } from '@/features/checkout/whatsapp-checkout-button';
@@ -14,12 +15,13 @@ export function CartPageContent() {
 
   if (lines.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-5 rounded-card border border-line bg-surface px-6 py-20 text-center">
-        <Icon name="bag" size={48} className="text-gold" />
-        <p className="font-display text-lg font-bold">Tu cesta está vacía</p>
-        <p className="text-fg-muted">Explora las colecciones y elige tus prendas y tallas.</p>
-        <ButtonLink href={shopPath}>Ir a la tienda</ButtonLink>
-      </div>
+      <EmptyState
+        icon="bag"
+        title="Tu cesta está vacía"
+        action={<ButtonLink href={shopPath}>Ir a la tienda</ButtonLink>}
+      >
+        Explora las colecciones y elige tus prendas y tallas.
+      </EmptyState>
     );
   }
 
@@ -43,9 +45,7 @@ export function CartPageContent() {
       </section>
 
       <aside className="flex h-fit flex-col gap-5 rounded-card border border-line bg-surface p-6 lg:sticky lg:top-24">
-        <h2 className="font-display text-xs font-bold tracking-[0.2em] text-gold uppercase">
-          Resumen del pedido
-        </h2>
+        <h2 className="panel-title">Resumen del pedido</h2>
         <CartTotalsList totals={totals} />
         <ButtonLink href={checkoutPath} size="lg" fullWidth>
           Finalizar compra

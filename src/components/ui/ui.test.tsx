@@ -6,7 +6,8 @@ import { cn } from '@/lib/cn';
 import { Badge } from './badge';
 import { Button, buttonClasses } from './button';
 import { Modal } from './dialog';
-import { Input } from './field';
+import { Eyebrow } from './eyebrow';
+import { Input, Select } from './field';
 import { Price } from './price';
 import { ToastProvider, useToast } from './toast';
 
@@ -56,6 +57,39 @@ describe('Input', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('Teléfono inválido');
   });
+
+  it('mantiene la ayuda junto al error y no anuncia el error como alerta', () => {
+    render(<Input label="Cédula" hint="Aparece en tu comprobante" error="Escribe tu cédula" />);
+    expect(screen.getByLabelText('Cédula')).toHaveAccessibleDescription(
+      'Aparece en tu comprobante Escribe tu cédula',
+    );
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
+describe('Select', () => {
+  it('muestra el placeholder como opción vacía y una flecha decorativa', () => {
+    const { container } = render(
+      <Select label="Estado" options={['Aragua', 'Carabobo']} placeholder="Selecciona" />,
+    );
+    const select = screen.getByLabelText('Estado');
+    expect(select).toHaveValue('');
+    expect(select.className).toContain('appearance-none');
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  });
+});
+
+describe('Eyebrow', () => {
+  it('dibuja el filete rojo como decoración y lo duplica si va centrado', () => {
+    const { container } = render(<Eyebrow align="center">Colección</Eyebrow>);
+    expect(screen.getByText('Colección')).toBeInTheDocument();
+    expect(container.querySelectorAll('[aria-hidden]')).toHaveLength(2);
+  });
+
+  it('puede ir sin filete', () => {
+    const { container } = render(<Eyebrow rule="none">Al mayor</Eyebrow>);
+    expect(container.querySelectorAll('[aria-hidden]')).toHaveLength(0);
+  });
 });
 
 describe('Modal', () => {
@@ -79,6 +113,30 @@ describe('Modal', () => {
     expect(dialog).toHaveAttribute('open');
     await user.click(screen.getByRole('button', { name: 'Cerrar' }));
     expect(dialog).not.toHaveAttribute('open');
+  });
+
+  it('renderiza el pie fijo fuera del área con scroll', async () => {
+    const user = userEvent.setup();
+    function WithFooter() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Abrir</Button>
+          <Modal
+            open={open}
+            onClose={() => setOpen(false)}
+            title="Cesta"
+            footer={<Button>Finalizar</Button>}
+          >
+            <p>Contenido</p>
+          </Modal>
+        </>
+      );
+    }
+    render(<WithFooter />);
+    await user.click(screen.getByRole('button', { name: 'Abrir' }));
+    const footerButton = screen.getByRole('button', { name: 'Finalizar' });
+    expect(screen.getByText('Contenido').parentElement).not.toContainElement(footerButton);
   });
 });
 

@@ -11,6 +11,7 @@ export const colors = {
   surface: '#141416',
   'surface-raised': '#1c1c1f',
   line: '#2c2c31',
+  'line-strong': '#6b6b73',
   fg: '#f5f5f4',
   'fg-muted': '#a8a8b0',
   'fg-subtle': '#8a8a93',
@@ -33,6 +34,7 @@ export const colorDescriptions: Record<ColorToken, string> = {
   surface: 'Tarjetas, header y paneles',
   'surface-raised': 'Modales, menús y estados hover',
   line: 'Bordes y divisores sutiles',
+  'line-strong': 'Borde de controles de formulario (3:1 frente al fondo)',
   fg: 'Texto principal',
   'fg-muted': 'Texto secundario',
   'fg-subtle': 'Texto terciario y placeholders',
@@ -55,6 +57,7 @@ export const contrastPairs: { fg: ColorToken; bg: ColorToken; min: number; use: 
   { fg: 'fg-muted', bg: 'ink', min: 4.5, use: 'Texto secundario' },
   { fg: 'fg-muted', bg: 'surface', min: 4.5, use: 'Texto secundario en tarjetas' },
   { fg: 'fg-subtle', bg: 'surface', min: 4.5, use: 'Texto terciario en tarjetas' },
+  { fg: 'fg-subtle', bg: 'ink', min: 4.5, use: 'Placeholders en campos (fondo negro)' },
   { fg: 'gold', bg: 'ink', min: 4.5, use: 'Precios y enlaces dorados' },
   { fg: 'gold', bg: 'surface', min: 4.5, use: 'Dorado en tarjetas' },
   { fg: 'ink', bg: 'gold', min: 4.5, use: 'Botón principal (texto negro sobre dorado)' },
@@ -63,6 +66,14 @@ export const contrastPairs: { fg: ColorToken; bg: ColorToken; min: number; use: 
   { fg: 'success', bg: 'surface', min: 4.5, use: 'Descuento aplicado' },
   { fg: 'red-light', bg: 'ink', min: 4.5, use: 'Mensajes de error' },
   { fg: 'red-light', bg: 'surface-raised', min: 4.5, use: 'Errores en modales' },
+  { fg: 'red-light', bg: 'surface', min: 4.5, use: 'Errores en tarjetas del checkout' },
+  // Bordes de controles (WCAG 1.4.11, componentes no textuales): basta con 3:1.
+  { fg: 'line-strong', bg: 'ink', min: 3, use: 'Borde de campos sobre negro' },
+  { fg: 'line-strong', bg: 'surface', min: 3, use: 'Borde de campos en tarjetas' },
+  { fg: 'line-strong', bg: 'surface-raised', min: 3, use: 'Borde de campos en modales' },
+  // Foco: anillo dorado sobre fondos oscuros y blanco sobre el rojo de marca.
+  { fg: 'gold', bg: 'surface-raised', min: 3, use: 'Anillo de foco en modales' },
+  { fg: 'on-accent', bg: 'red', min: 3, use: 'Anillo de foco sobre rojo (utilidad on-red)' },
   // El rojo sobre negro no llega a 4.5: solo se permite en texto grande (>= 24px) o decoración.
   { fg: 'red', bg: 'ink', min: 3, use: 'Rojo sobre negro (solo texto grande)' },
 ];

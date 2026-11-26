@@ -43,6 +43,8 @@ describe('CheckoutForm', () => {
     await user.click(screen.getByRole('button', { name: 'Confirmar pedido' }));
 
     expect(await screen.findByText('Escribe tu nombre')).toBeInTheDocument();
+    // Un único aviso para lectores de pantalla en lugar de una alerta por campo.
+    expect(screen.getByRole('alert')).toHaveTextContent('Revisa 8 campos marcados.');
     expect(screen.getByLabelText('Estado')).toHaveAccessibleDescription('Selecciona un estado');
     expect(screen.getByLabelText('Método de pago')).toHaveAttribute('aria-invalid', 'true');
     expect(push).not.toHaveBeenCalled();

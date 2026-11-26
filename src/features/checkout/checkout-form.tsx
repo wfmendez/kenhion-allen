@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input, Select, Textarea } from '@/components/ui/field';
+import { Icon } from '@/components/ui/icon';
 import { useToast } from '@/components/ui/toast';
 import { PAYMENT_METHODS, SHIPPING_AGENCIES } from '@/config/business';
 import { VENEZUELA_STATES } from '@/data/venezuela-states';
@@ -26,12 +27,16 @@ export function CheckoutForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, submitCount },
   } = useForm<CustomerInput, unknown, Customer>({
     resolver: zodResolver(customerSchema),
     defaultValues: emptyCustomer,
     mode: 'onTouched',
   });
+
+  // Los errores de cada campo no son role="alert" (serían 8 anuncios seguidos): tras intentar
+  // enviar, un único resumen avisa de cuántos campos hay que revisar.
+  const errorCount = Object.keys(errors).length;
 
   const onSubmit = handleSubmit(async (customer) => {
     try {
@@ -46,9 +51,7 @@ export function CheckoutForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
       <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-5 font-display text-xs font-bold tracking-[0.2em] text-gold uppercase">
-          1. Tus datos
-        </legend>
+        <legend className="mb-5 panel-title">1. Tus datos</legend>
         <Input
           label="Nombre y apellido"
           autoComplete="name"
@@ -83,9 +86,7 @@ export function CheckoutForm() {
       </fieldset>
 
       <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-5 font-display text-xs font-bold tracking-[0.2em] text-gold uppercase">
-          2. Envío
-        </legend>
+        <legend className="mb-5 panel-title">2. Envío</legend>
         <Select
           label="Estado"
           options={VENEZUELA_STATES}
@@ -119,9 +120,7 @@ export function CheckoutForm() {
       </fieldset>
 
       <fieldset className="grid gap-5">
-        <legend className="mb-5 font-display text-xs font-bold tracking-[0.2em] text-gold uppercase">
-          3. Pago
-        </legend>
+        <legend className="mb-5 panel-title">3. Pago</legend>
         <Select
           label="Método de pago"
           options={PAYMENT_METHODS}
@@ -139,6 +138,12 @@ export function CheckoutForm() {
       </fieldset>
 
       <div className="flex flex-col gap-3">
+        {submitCount > 0 && errorCount > 0 ? (
+          <p role="alert" className="flex items-center gap-2 text-sm font-medium text-red-light">
+            <Icon name="alert" size={16} className="shrink-0" />
+            {errorCount === 1 ? 'Revisa 1 campo marcado.' : `Revisa ${errorCount} campos marcados.`}
+          </p>
+        ) : null}
         <Button type="submit" size="lg" fullWidth disabled={isSubmitting || lines.length === 0}>
           {isSubmitting ? 'Procesando…' : 'Confirmar pedido'}
         </Button>

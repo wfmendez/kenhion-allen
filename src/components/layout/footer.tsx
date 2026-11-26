@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/icon';
 import { BrandEmblem } from './brand-emblem';
 
 const linkClass = 'text-sm text-fg-muted transition-colors hover:text-gold';
-const titleClass = 'font-display text-xs font-bold uppercase tracking-[0.2em] text-fg';
+const titleClass = 'font-display text-xs font-bold uppercase tracking-label text-fg';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -91,7 +91,7 @@ export function Footer() {
           <span>
             © {year} {siteConfig.name}. Todos los derechos reservados.
           </span>
-          <span className="font-display font-bold tracking-[0.2em] text-gold uppercase">
+          <span className="font-display font-bold tracking-label text-gold uppercase">
             {siteConfig.slogan}
           </span>
         </div>

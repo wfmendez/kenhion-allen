@@ -1,10 +1,9 @@
-import { WHOLESALE } from '@/config/business';
+import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { siteConfig } from '@/config/site';
 
 export function TopBar() {
-  const pct = Math.round(WHOLESALE.rate * 100);
   return (
-    <div className="bg-red px-4 py-2 text-center font-display text-[0.65rem] font-bold tracking-[0.2em] text-on-accent uppercase">
+    <div className="bg-red px-4 py-2 text-center font-display text-2xs font-bold tracking-label text-balance text-on-accent uppercase on-red">
       <span>
         {siteConfig.location.city}, {siteConfig.location.country}
       </span>
@@ -12,7 +11,7 @@ export function TopBar() {
         ◆
       </span>
       <span>
-        {pct}% al mayor desde {WHOLESALE.minQty} piezas
+        {WHOLESALE_PERCENT}% al mayor desde {WHOLESALE.minQty} piezas
       </span>
       <span aria-hidden className="mx-3 hidden text-gold-light sm:inline">
         ◆

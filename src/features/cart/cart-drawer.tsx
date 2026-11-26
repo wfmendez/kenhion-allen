@@ -60,7 +60,7 @@ export function CartButton() {
       {totals.itemCount > 0 ? (
         <span
           aria-hidden
-          className="absolute top-1 right-1 grid min-w-5 place-items-center rounded-full bg-gold px-1 font-display text-[0.62rem] font-extrabold text-ink"
+          className="absolute top-1 right-1 grid min-w-5 place-items-center rounded-full bg-gold px-1 font-display text-2xs font-extrabold text-ink tabular-nums"
         >
           {totals.itemCount > 99 ? '99+' : totals.itemCount}
         </span>
