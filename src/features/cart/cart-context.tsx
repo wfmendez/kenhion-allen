@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useToast } from '@/components/ui/toast';
-import { WHOLESALE, type Size } from '@/config/business';
+import { WHOLESALE_PERCENT, type Size } from '@/config/business';
 import { getProductColor, type Collection, type Product } from '@/lib/schemas/product';
 import { dispatchCart, getCartSnapshot, getServerCartSnapshot, subscribeCart } from './cart-store';
 import {
@@ -64,10 +64,7 @@ export function CartProvider({
         resolveCartLines(getCartSnapshot().lines, products),
       ).isWholesale;
       if (!wasWholesale && nowWholesale) {
-        toast(
-          `¡Precio al mayor activado! ${Math.round(WHOLESALE.rate * 100)}% de descuento aplicado`,
-          'success',
-        );
+        toast(`¡Precio al mayor activado! ${WHOLESALE_PERCENT}% de descuento aplicado`, 'success');
       } else {
         toast(
           `Añadido: ${product.name} · ${getProductColor(product, color).name} · Talla ${size}${qty > 1 ? ` · ${qty} uds` : ''}`,

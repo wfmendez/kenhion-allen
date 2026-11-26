@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import { DEFAULT_SIZE, type Size } from '@/config/business';
+import type { Size } from '@/config/business';
 import { useCart } from '@/features/cart/cart-context';
+import { defaultSizeFor } from '@/features/cart/pricing';
 import { getProductColor, type Product } from '@/lib/schemas/product';
 import { ColorSelector } from './color-selector';
 import { SizeSelector } from './size-selector';
@@ -20,9 +21,7 @@ export function QuickAdd({
   onColorChange: (colorSlug: string) => void;
 }) {
   const { addItem } = useCart();
-  const [size, setSize] = useState<Size>(
-    product.sizes.includes(DEFAULT_SIZE) ? DEFAULT_SIZE : product.sizes[0]!,
-  );
+  const [size, setSize] = useState<Size>(() => defaultSizeFor(product));
   const colorName = getProductColor(product, color).name;
 
   return (

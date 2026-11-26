@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import { DEFAULT_SIZE, WHOLESALE, type Size } from '@/config/business';
+import { WHOLESALE_PERCENT, type Size } from '@/config/business';
 import { useCart } from '@/features/cart/cart-context';
+import { defaultSizeFor, unitsToReachWholesale } from '@/features/cart/pricing';
 import type { Product } from '@/lib/schemas/product';
 import { QuantityPicker } from './quantity-picker';
 import { SizeSelector } from './size-selector';
@@ -12,13 +13,9 @@ import { SizeSelector } from './size-selector';
 /** Panel de compra de la ficha de producto: talla, cantidad, añadir y pedir al mayor. */
 export function AddToCartPanel({ product, color }: { product: Product; color: string }) {
   const { addItem, openDrawer } = useCart();
-  const [size, setSize] = useState<Size>(
-    product.sizes.includes(DEFAULT_SIZE) ? DEFAULT_SIZE : product.sizes[0]!,
-  );
+  const [size, setSize] = useState<Size>(() => defaultSizeFor(product));
   const [qty, setQty] = useState(1);
-  const pct = Math.round(WHOLESALE.rate * 100);
-  // Unidades de este producto necesarias para llegar al mayoreo.
-  const wholesaleQty = Math.ceil(WHOLESALE.minQty / product.wholesaleUnits);
+  const wholesaleQty = unitsToReachWholesale(product);
 
   return (
     <div className="flex flex-col gap-6">
@@ -52,7 +49,7 @@ export function AddToCartPanel({ product, color }: { product: Product; color: st
             openDrawer();
           }}
         >
-          Pedir al mayor ({wholesaleQty} uds) · −{pct}%
+          Pedir al mayor ({wholesaleQty} uds) · −{WHOLESALE_PERCENT}%
         </Button>
       </div>
     </div>

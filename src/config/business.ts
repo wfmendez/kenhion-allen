@@ -11,6 +11,9 @@ export const WHOLESALE = {
   rate: 0.15,
 } as const;
 
+/** Descuento al mayor en porcentaje entero para los textos (0.15 → 15). */
+export const WHOLESALE_PERCENT = Math.round(WHOLESALE.rate * 100);
+
 export const CURRENCY = 'USD';
 
 /** Agencias de encomienda para envíos nacionales. */
