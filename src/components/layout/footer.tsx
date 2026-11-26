@@ -13,9 +13,9 @@ export function Footer() {
   const { contact, location } = siteConfig;
 
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
+    <footer className="mt-24 bg-surface">
       {/* Filete dorado superior */}
-      <div aria-hidden className="h-px bg-gold-gradient opacity-60" />
+      <div aria-hidden className="rule-gold" />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
@@ -23,7 +23,9 @@ export function Footer() {
             <BrandEmblem className="h-12 w-10 text-gold" />
             <span className="text-gold-gradient font-script text-4xl">{siteConfig.name}</span>
           </div>
-          <p className="font-script text-2xl text-gold">{siteConfig.slogan}</p>
+          <p className="font-script text-2xl">
+            <span className="text-gold-gradient">{siteConfig.slogan}</span>
+          </p>
           <p className="text-sm text-fg-muted">{siteConfig.description}</p>
         </div>
 
@@ -87,14 +89,9 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-fg-subtle sm:flex-row sm:px-6">
-          <span>
-            © {year} {siteConfig.name}. Todos los derechos reservados.
-          </span>
-          <span className="font-display font-bold tracking-label text-gold uppercase">
-            {siteConfig.slogan}
-          </span>
-        </div>
+        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs text-fg-subtle sm:px-6 sm:text-left">
+          © {year} {siteConfig.name}. Todos los derechos reservados.
+        </p>
       </div>
     </footer>
   );

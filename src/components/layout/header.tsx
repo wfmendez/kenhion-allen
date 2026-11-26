@@ -86,7 +86,9 @@ export function Header({ actions }: { actions?: ReactNode }) {
             })}
           </ul>
         </nav>
-        <p className="mt-8 font-script text-3xl text-gold">{siteConfig.slogan}</p>
+        <p className="mt-8 font-script text-3xl">
+          <span className="text-gold-gradient">{siteConfig.slogan}</span>
+        </p>
       </Drawer>
     </header>
   );

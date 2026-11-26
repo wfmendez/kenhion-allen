@@ -25,14 +25,11 @@ export function CheckoutContent() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_400px]">
-      <section
-        aria-label="Datos del pedido"
-        className="rounded-card border border-line bg-surface p-6 sm:p-8"
-      >
+      <section aria-label="Datos del pedido" className="card p-6 sm:p-8">
         <CheckoutForm />
       </section>
 
-      <aside className="flex h-fit flex-col gap-5 rounded-card border border-line bg-surface p-6 lg:sticky lg:top-24">
+      <aside className="flex h-fit flex-col gap-5 card p-6 lg:sticky lg:top-24">
         <div className="flex items-center justify-between">
           <h2 className="panel-title">Tu pedido</h2>
           <ButtonLink href={cartPath} variant="ghost" size="sm">

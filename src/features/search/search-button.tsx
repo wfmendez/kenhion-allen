@@ -77,7 +77,7 @@ export function SearchButton() {
                     onClick={close}
                     className="flex items-center gap-4 py-3 hover:text-gold"
                   >
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-surface">
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-control bg-surface">
                       <Image
                         src={getPrimaryImage(p).src}
                         alt=""

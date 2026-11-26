@@ -24,10 +24,7 @@ export function ContactDetails() {
     <div className="grid gap-8 lg:grid-cols-[1fr_420px]">
       <ul className="flex flex-col gap-4">
         {items.map((item) => (
-          <li
-            key={item.title}
-            className="flex items-center gap-4 rounded-card border border-line bg-surface p-5"
-          >
+          <li key={item.title} className="flex items-center gap-4 card p-5">
             <span className="grid size-12 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
               <Icon name={item.icon} />
             </span>

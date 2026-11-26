@@ -20,7 +20,7 @@ export function QuantityPicker({
   size?: 'sm' | 'md';
 }) {
   const btn = cn(
-    'grid place-items-center text-fg-muted transition-colors hover:text-gold disabled:opacity-40',
+    'grid place-items-center text-fg-muted transition-colors hover:text-gold disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:text-fg-muted',
     size === 'sm' ? 'size-8' : 'size-11',
   );
   return (

@@ -27,7 +27,7 @@ export function CartLineItem({
       <Link
         href={productPath(product.slug)}
         onClick={onNavigate}
-        className="relative size-24 shrink-0 overflow-hidden rounded-lg bg-surface"
+        className="relative size-24 shrink-0 overflow-hidden rounded-control bg-surface"
         tabIndex={-1}
         aria-hidden
       >

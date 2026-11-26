@@ -6,10 +6,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
   return (
     <div className="flex flex-col gap-3">
       {items.map((item) => (
-        <details
-          key={item.question}
-          className="group rounded-card border border-line bg-surface open:border-gold/40"
-        >
+        <details key={item.question} className="group card open:border-gold/40">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-sm font-bold [&::-webkit-details-marker]:hidden">
             {item.question}
             <Icon

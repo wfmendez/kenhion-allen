@@ -1,6 +1,7 @@
 'use client';
 
 import { useId } from 'react';
+import { choiceClasses } from '@/components/ui/choice';
 import type { Size } from '@/config/business';
 import { cn } from '@/lib/cn';
 
@@ -29,13 +30,13 @@ export function SizeSelector({
       {sizes.map((size) => (
         <label
           key={size}
-          className={cn(
-            'grid cursor-pointer place-items-center rounded-full border font-display font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold',
-            compact ? 'h-8 w-full text-2xs' : 'size-11 text-xs',
-            value === size
-              ? 'border-gold bg-gold text-ink'
-              : 'border-line text-fg-muted hover:border-gold/60 hover:text-fg',
-          )}
+          className={choiceClasses({
+            selected: value === size,
+            className: cn(
+              'grid cursor-pointer place-items-center rounded-full font-display font-bold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold',
+              compact ? 'h-8 w-full text-2xs' : 'h-12 min-w-14 px-5 text-sm',
+            ),
+          })}
         >
           <input
             type="radio"

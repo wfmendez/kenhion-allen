@@ -7,7 +7,7 @@ const controlBase =
 
 const controlSizes = {
   /** Campos de formulario. */
-  md: 'w-full rounded-lg px-4 py-3 placeholder:text-fg-subtle',
+  md: 'w-full rounded-control px-4 py-3 placeholder:text-fg-subtle',
   /** Selects compactos en línea (talla en la cesta). Deja sitio al chevron a la derecha. */
   sm: 'h-8 rounded-full pr-8 pl-3 text-xs',
   /** Píldora con etiqueta display (Ordenar del catálogo). Deja sitio al chevron a la derecha. */

@@ -5,12 +5,19 @@ import { cn } from '@/lib/cn';
 export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger' | 'whatsapp' | 'dark';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
+/**
+ * Base común: respuesta al toque (`active:translate-y-px`) y un único disabled (opacity-45 con
+ * cursor no permitido). El dorado sólido es solo para la acción principal.
+ */
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-display font-bold uppercase tracking-button transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-full font-display font-bold uppercase tracking-button transition-[color,background-color,border-color,box-shadow,translate] duration-200 ease-lux active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45 disabled:active:translate-y-0';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-gold text-ink hover:bg-gold-light',
-  outline: 'border border-gold/70 text-gold hover:border-gold hover:bg-gold/10',
+  /** CTA dorado satinado: brillo blanco arriba sobre el dorado base (el contraste se mide contra gold). */
+  primary:
+    'bg-gold bg-[linear-gradient(180deg,rgb(255_255_255/0.16),transparent_60%)] text-ink shadow-button-gold hover:bg-gold-light active:shadow-none disabled:hover:bg-gold',
+  outline:
+    'border border-gold/70 text-gold hover:border-gold hover:bg-gold/10 hover:shadow-[inset_0_0_0_1px_var(--color-gold)]',
   ghost: 'text-fg-muted hover:bg-surface-raised hover:text-fg',
   danger: 'bg-red text-on-accent hover:bg-red-deep',
   whatsapp: 'bg-whatsapp text-on-accent hover:bg-whatsapp-deep',

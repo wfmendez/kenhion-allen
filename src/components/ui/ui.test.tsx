@@ -5,6 +5,7 @@ import { isActivePath } from '@/config/navigation';
 import { cn } from '@/lib/cn';
 import { Badge } from './badge';
 import { Button, buttonClasses } from './button';
+import { choiceClasses } from './choice';
 import { Modal } from './dialog';
 import { Eyebrow } from './eyebrow';
 import { Input, Select } from './field';
@@ -33,6 +34,22 @@ describe('Button', () => {
   it('aplica variantes', () => {
     expect(buttonClasses({ variant: 'primary' })).toContain('bg-gold');
     expect(buttonClasses({ variant: 'whatsapp', fullWidth: true })).toContain('w-full');
+  });
+});
+
+describe('choiceClasses', () => {
+  it('el seleccionado usa el tinte dorado, nunca el dorado sólido de la acción', () => {
+    const selected = choiceClasses({ selected: true }).split(' ');
+    expect(selected).toContain('bg-gold-tint');
+    expect(selected).toContain('text-gold');
+    expect(selected).not.toContain('bg-gold');
+  });
+
+  it('en reposo usa el borde de control y texto secundario', () => {
+    const idle = choiceClasses({ selected: false, className: 'px-4' });
+    expect(idle).toContain('border-line-strong');
+    expect(idle).toContain('text-fg-muted');
+    expect(idle).toContain('px-4');
   });
 });
 

@@ -67,7 +67,7 @@ export function ProductPurchase({
                 aria-label={`Ver foto ${i + 1}: ${image.alt}`}
                 aria-current={i === activeIndex ? 'true' : undefined}
                 className={cn(
-                  'relative block aspect-[2/3] w-full overflow-hidden rounded-lg border-2 transition-colors',
+                  'relative block aspect-[2/3] w-full overflow-hidden rounded-control border-2 transition-colors',
                   i === activeIndex ? 'border-gold' : 'border-line hover:border-gold/50',
                 )}
               >

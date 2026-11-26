@@ -11,11 +11,8 @@ import { shopPath } from '@/lib/routes';
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-line">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgb(212_175_55/0.14),transparent_55%)]"
-      />
+    <section className="grain relative overflow-hidden">
+      <div aria-hidden className="absolute inset-0 glow-gold [--glow-at:ellipse_at_left]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
         <div className="flex flex-col items-start gap-6">
           <Eyebrow>
@@ -45,7 +42,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="absolute -inset-3 rounded-[1.25rem] border border-gold/30" aria-hidden />
+          <div className="absolute -inset-3 rounded-frame border border-gold/30" aria-hidden />
           <div className="relative aspect-[3/4] overflow-hidden rounded-card">
             <Image
               src={heroImage.src}
@@ -68,6 +65,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      <div aria-hidden className="rule-gold" />
     </section>
   );
 }

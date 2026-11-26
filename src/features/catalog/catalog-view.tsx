@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/button';
+import { choiceClasses } from '@/components/ui/choice';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
 import { SizeGuideButton } from '@/features/size-guide/size-guide-button';
@@ -56,18 +57,17 @@ export function CatalogView({
                   <Link
                     href={`${tab.href}${buildCatalogQuery(filters)}`}
                     aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-2xs font-bold tracking-label uppercase transition-colors',
-                      active
-                        ? 'border-gold bg-gold text-ink'
-                        : 'border-line text-fg-muted hover:border-gold/60 hover:text-fg',
-                    )}
+                    className={choiceClasses({
+                      selected: active,
+                      className:
+                        'inline-flex min-h-10 items-center gap-2 rounded-full px-4 font-display text-2xs font-bold tracking-label uppercase',
+                    })}
                   >
                     {tab.label}
                     <span
                       className={cn(
                         'rounded-full px-1.5 text-2xs',
-                        active ? 'bg-ink/15' : 'bg-surface-raised',
+                        active ? 'bg-gold/15' : 'bg-surface-raised',
                       )}
                     >
                       {counts[tab.slug] ?? 0}
@@ -80,7 +80,7 @@ export function CatalogView({
         </nav>
       ) : null}
 
-      <div className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 card p-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Formulario GET: funciona sin JavaScript y deja la búsqueda en la URL. */}
         <form action={basePath} method="get" role="search" className="flex flex-1 gap-2">
           {filters.gender !== 'all' ? (
@@ -115,10 +115,11 @@ export function CatalogView({
                 key={opt.value}
                 href={`${basePath}${buildCatalogQuery({ ...filters, gender: opt.value })}`}
                 aria-current={active ? 'true' : undefined}
-                className={cn(
-                  'rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-                  active ? 'bg-gold/15 text-gold' : 'text-fg-muted hover:text-fg',
-                )}
+                className={choiceClasses({
+                  selected: active,
+                  className:
+                    'inline-flex min-h-10 items-center rounded-full px-4 text-xs font-medium',
+                })}
               >
                 {opt.label}
               </Link>

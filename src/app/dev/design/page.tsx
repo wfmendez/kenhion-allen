@@ -5,6 +5,7 @@ import { BrandEmblem } from '@/components/layout/brand-emblem';
 import { Logo } from '@/components/layout/logo';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
+import { choiceClasses } from '@/components/ui/choice';
 import { Icon } from '@/components/ui/icon';
 import { Price } from '@/components/ui/price';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -54,7 +55,7 @@ export default async function DesignSystemPage() {
           Emblema redibujado a partir del logo oficial (falta el vector original). El nombre usa
           Great Vibes hasta tener la licencia de Sloop Script Pro.
         </p>
-        <div className="rounded-card border border-line bg-surface p-10 text-center">
+        <div className="card p-10 text-center">
           <p className="text-gold-gradient font-script text-6xl sm:text-7xl">{siteConfig.slogan}</p>
           <p className="mt-3 text-xs tracking-eyebrow text-fg-subtle uppercase">
             Eslogan oficial, fuente script
@@ -80,15 +81,25 @@ export default async function DesignSystemPage() {
         </ul>
         <div className="h-3 rounded-full bg-gold-gradient" />
         <p className="text-sm text-fg-subtle">
-          Regla: el rojo sobre negro solo en texto grande o decoración (contraste 4.4:1). Sobre rojo
-          siempre texto blanco puro.
+          Regla: el rojo sobre negro solo en texto grande o decoración (contraste{' '}
+          {contrastRatio(colors.red, colors.ink).toFixed(2)}:1). Sobre rojo siempre texto blanco
+          puro.
+        </p>
+        <div aria-hidden className="rule-gold" />
+        <p className="text-sm text-fg-subtle">
+          Luz de marca: <code className="text-gold">bg-gold-gradient</code> y{' '}
+          <code className="text-gold">text-gold-gradient</code> leen <code>--gradient-gold</code>;{' '}
+          <code className="text-gold">rule-gold</code> es el filete que se desvanece (arriba) y{' '}
+          <code className="text-gold">glow-gold</code> el resplandor radial de hero y cabeceras.
         </p>
       </Block>
 
       <Block title="Tipografía">
-        <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-8">
+        <div className="flex flex-col gap-6 card p-8">
           <Specimen label="Script de marca: eslogan y titulares decorativos">
-            <p className="font-script text-5xl text-gold">Más allá del límite</p>
+            <p className="font-script text-5xl">
+              <span className="text-gold-gradient">{siteConfig.slogan}</span>
+            </p>
           </Specimen>
           <Specimen label="Montserrat: títulos, botones y etiquetas">
             <p className="font-display text-4xl font-extrabold tracking-tight">
@@ -126,6 +137,36 @@ export default async function DesignSystemPage() {
             Enlace con estilo de botón
           </ButtonLink>
         </div>
+      </Block>
+
+      <Block title="Seleccionado frente a acción">
+        <div className="flex flex-wrap items-center gap-3">
+          <span
+            className={choiceClasses({
+              selected: true,
+              className:
+                'grid h-12 min-w-14 place-items-center rounded-full px-5 font-display text-sm font-bold',
+            })}
+          >
+            M
+          </span>
+          <span
+            className={choiceClasses({
+              selected: false,
+              className:
+                'grid h-12 min-w-14 place-items-center rounded-full px-5 font-display text-sm font-bold',
+            })}
+          >
+            L
+          </span>
+          <Button>Añadir a la cesta</Button>
+        </div>
+        <p className="text-sm text-fg-subtle">
+          Regla: <code className="text-gold">bg-gold</code> sólido = solo acción primaria (CTA y
+          contador de la cesta); seleccionado = <code className="text-gold">gold-tint</code> con
+          texto y anillo dorados (<code>choiceClasses</code>). Las acciones secundarias van en
+          outline o ghost.
+        </p>
       </Block>
 
       <Block title="Badges y precios">

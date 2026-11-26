@@ -55,11 +55,8 @@ export function PageHeader({
 }) {
   const trail = [{ name: 'Inicio', path: '/' }, ...crumbs];
   return (
-    <div className="relative overflow-hidden border-b border-line bg-surface">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgb(212_175_55/0.12),transparent_60%)]"
-      />
+    <div className="grain relative overflow-hidden bg-surface">
+      <div aria-hidden className="absolute inset-0 glow-gold" />
       <div className="relative mx-auto flex max-w-7xl flex-col gap-4 px-4 py-12 sm:px-6 sm:py-16">
         <Breadcrumbs trail={trail} />
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
@@ -68,6 +65,7 @@ export function PageHeader({
         </h1>
         {description ? <p className="max-w-2xl text-fg-muted">{description}</p> : null}
       </div>
+      <div aria-hidden className="rule-gold" />
     </div>
   );
 }

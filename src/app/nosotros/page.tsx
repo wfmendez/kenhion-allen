@@ -47,10 +47,7 @@ export default function AboutPage() {
 
         <ul className="grid gap-5 md:grid-cols-3">
           {aboutCopy.values.map((value) => (
-            <li
-              key={value.id}
-              className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6"
-            >
+            <li key={value.id} className="flex flex-col gap-3 card p-6">
               <Icon name={valueIcons[value.id]} className="text-gold" />
               <h2 className="font-display text-base font-bold">{value.title}</h2>
               <p className="text-sm leading-relaxed text-fg-muted">{value.text}</p>

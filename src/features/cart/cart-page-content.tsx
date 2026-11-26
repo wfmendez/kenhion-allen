@@ -29,7 +29,7 @@ export function CartPageContent() {
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
       <section aria-label="Prendas en la cesta" className="flex flex-col gap-4">
         <WholesaleProgress totals={totals} />
-        <ul className="rounded-card border border-line bg-surface px-5">
+        <ul className="card px-5">
           {lines.map((line) => (
             <CartLineItem key={line.lineId} line={line} />
           ))}
@@ -44,7 +44,7 @@ export function CartPageContent() {
         </div>
       </section>
 
-      <aside className="flex h-fit flex-col gap-5 rounded-card border border-line bg-surface p-6 lg:sticky lg:top-24">
+      <aside className="flex h-fit flex-col gap-5 card p-6 lg:sticky lg:top-24">
         <h2 className="panel-title">Resumen del pedido</h2>
         <CartTotalsList totals={totals} />
         <ButtonLink href={checkoutPath} size="lg" fullWidth>

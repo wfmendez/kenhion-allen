@@ -145,7 +145,7 @@ function ConfirmedOrder({ order }: { order: Order }) {
         </p>
       </section>
 
-      <aside className="flex h-fit flex-col gap-4 rounded-card border border-line bg-surface p-6 text-sm">
+      <aside className="flex h-fit flex-col gap-4 card p-6 text-sm">
         <h2 className="panel-title">Resumen</h2>
         <ul className="flex flex-col divide-y divide-line">
           {order.items.map((item) => (
