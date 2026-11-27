@@ -65,6 +65,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
+      {/* La región viva es el contenedor: cada aviso no lleva role="status" propio (evita dobles anuncios). */}
       <div
         aria-live="polite"
         className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2 sm:inset-x-auto sm:right-6 sm:items-end"
@@ -72,7 +73,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => (
           <div
             key={t.id}
-            role="status"
             className={cn(
               'pointer-events-auto flex w-full max-w-sm animate-toast-in items-center gap-3 rounded-card border bg-surface-raised px-4 py-3 text-sm text-fg shadow-panel',
               t.tone === 'success' && 'border-success/50',

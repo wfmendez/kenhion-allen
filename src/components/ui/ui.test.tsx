@@ -171,9 +171,10 @@ describe('Toast', () => {
       </ToastProvider>,
     );
     act(() => screen.getByRole('button', { name: 'Notificar' }).click());
-    expect(screen.getByRole('status')).toHaveTextContent('Añadido a la cesta');
+    expect(screen.getByText('Añadido a la cesta').closest('[aria-live="polite"]')).not.toBeNull();
+    expect(screen.queryAllByRole('status')).toHaveLength(0);
     act(() => vi.advanceTimersByTime(4000));
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText('Añadido a la cesta')).not.toBeInTheDocument();
     vi.useRealTimers();
   });
 

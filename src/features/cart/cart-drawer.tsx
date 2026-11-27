@@ -1,20 +1,47 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { ButtonLink } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/dialog';
 import { Icon } from '@/components/ui/icon';
 import { WhatsAppCheckoutButton } from '@/features/checkout/whatsapp-checkout-button';
 import { cartPath, checkoutPath, shopPath } from '@/lib/routes';
-import { useCart } from './cart-context';
+import { useCart, type CartAnnouncement } from './cart-context';
 import { CartLineItem } from './cart-line-item';
 import { CartTotalsList, WholesaleProgress } from './cart-summary';
 import { describeQuantity } from './pricing';
 
+/**
+ * Región viva dentro de la cesta: lo que queda fuera de un <dialog> modal es inerte y no se
+ * anuncia. El texto se escribe un instante después de abrir, para que el lector ya tenga la
+ * región en el árbol de accesibilidad y la lea como un cambio.
+ */
+function CartAnnouncer({
+  open,
+  announcement,
+}: {
+  open: boolean;
+  announcement: CartAnnouncement | null;
+}) {
+  const [spokenId, setSpokenId] = useState<number | null>(null);
+  useEffect(() => {
+    if (!open || !announcement) return;
+    const timer = setTimeout(() => setSpokenId(announcement.id), 250);
+    return () => clearTimeout(timer);
+  }, [open, announcement]);
+  return (
+    <p role="status" className="sr-only">
+      {open && announcement && announcement.id === spokenId ? announcement.text : ''}
+    </p>
+  );
+}
+
 export function CartDrawer() {
-  const { lines, totals, isDrawerOpen, closeDrawer } = useCart();
+  const { lines, totals, isDrawerOpen, announcement, closeDrawer } = useCart();
 
   return (
     <Drawer open={isDrawerOpen} onClose={closeDrawer} title="Cesta de compras">
+      <CartAnnouncer open={isDrawerOpen} announcement={announcement} />
       {lines.length === 0 ? (
         <div className="flex flex-col items-center gap-4 py-16 text-center">
           <Icon name="bag" size={40} className="text-gold" />

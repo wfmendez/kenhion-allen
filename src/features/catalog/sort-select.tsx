@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useTransition } from 'react';
+import { useOptimistic, useTransition } from 'react';
 import { controlClasses, SelectChevron } from '@/components/ui/field';
 import { buildCatalogQuery } from './catalog-params';
 import type { CatalogFilters, SortOption } from './filter-products';
@@ -17,21 +17,24 @@ export function SortSelect({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  // Mientras llega la página reordenada, el select muestra la opción elegida (no la anterior).
+  const [optimisticSort, setOptimisticSort] = useOptimistic(filters.sort);
   return (
     <label className="flex items-center gap-2 text-xs text-fg-subtle">
       Ordenar
       <span className="relative">
         <select
-          value={filters.sort}
+          value={optimisticSort}
           aria-busy={pending}
-          onChange={(e) =>
-            startTransition(() =>
-              router.replace(
-                `${basePath}${buildCatalogQuery({ ...filters, sort: e.target.value as SortOption })}`,
-                { scroll: false },
-              ),
-            )
-          }
+          onChange={(e) => {
+            const sort = e.target.value as SortOption;
+            startTransition(() => {
+              setOptimisticSort(sort);
+              router.replace(`${basePath}${buildCatalogQuery({ ...filters, sort })}`, {
+                scroll: false,
+              });
+            });
+          }}
           className={controlClasses({ size: 'pill', className: 'appearance-none' })}
         >
           {options.map(([value, label]) => (
