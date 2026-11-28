@@ -24,7 +24,8 @@ export default function AboutPage() {
         crumbs={[{ name: 'Nosotros', path: aboutPath }]}
       />
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 section-y sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-12">
+        {/* Texto arriba (no centrado frente a la foto alta): entra en el primer pantallazo. */}
+        <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-12">
           {/* En móvil el texto va primero; desde lg la foto queda a la izquierda. */}
           <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-gold/30 max-lg:order-last lg:aspect-[4/5]">
             <Image
@@ -40,7 +41,7 @@ export default function AboutPage() {
               className="absolute right-4 bottom-4 h-12 w-10 text-gold drop-shadow-[0_2px_6px_rgb(0_0_0/0.6)]"
             />
           </div>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 lg:pt-6">
             <p className="text-lg leading-relaxed text-fg-muted">{aboutCopy.description}</p>
             <p className="text-gold-gradient self-start font-script text-5xl">
               {siteConfig.slogan}

@@ -15,8 +15,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Más que una tienda"
         title="Nuestros servicios"
-        description="Más que una tienda: te acompañamos a construir tu estilo."
+        description="Te acompañamos a construir tu estilo."
         crumbs={[{ name: 'Servicios', path: servicesPath }]}
       />
       <div className="flex flex-col gap-[clamp(4rem,7vw,6.5rem)] section-y">

@@ -46,7 +46,8 @@ export function ProductPurchase({
   return (
     <div className="mx-auto grid max-w-7xl gap-6 px-4 pt-4 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14 lg:pt-8">
       <div className="flex min-w-0 flex-col gap-3">
-        <div className="relative photo-studio aspect-[4/5] max-h-[64svh] overflow-hidden rounded-card border border-line sm:aspect-[2/3] sm:max-h-none">
+        {/* En móvil el visor es cuadrado: nombre y precio entran completos en el primer pantallazo. */}
+        <div className="relative photo-studio aspect-square max-h-[56svh] overflow-hidden rounded-card border border-line sm:aspect-[2/3] sm:max-h-none">
           <Image
             key={active.src}
             src={active.src}
@@ -58,11 +59,12 @@ export function ProductPurchase({
             quality={PHOTO_QUALITY}
             className={cn(
               'animate-fade-in',
-              // En móvil el visor es 4:5 y la foto de estudio 2:3: se muestra entera (los lados
+              // En móvil el visor es 1:1 y la foto de estudio 2:3: se muestra entera (los lados
               // se funden con el fondo marfil) en lugar de recortar la prenda arriba y abajo.
               isStudio(current)
                 ? 'object-contain mix-blend-multiply sm:object-cover'
-                : 'object-cover',
+                : // Fotos de acción verticales: el recorte se ancla arriba para no cortar la cabeza.
+                  'object-cover object-top',
             )}
           />
           {badge ? (

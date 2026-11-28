@@ -2,7 +2,7 @@ import { BrandEmblem } from '@/components/layout/brand-emblem';
 import { ButtonLink } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { siteConfig } from '@/config/site';
-import { buildWhatsAppUrl, whatsAppChatUrl } from '@/lib/whatsapp';
+import { whatsAppChatUrl, whatsAppConsultUrl } from '@/lib/whatsapp';
 
 const iconClass =
   'grid size-12 shrink-0 place-items-center rounded-full border border-gold/40 text-gold';
@@ -71,14 +71,15 @@ export function ContactDetails() {
       <div className="relative order-first flex h-fit flex-col gap-4 overflow-hidden rounded-card border border-gold/40 bg-surface p-8 lg:sticky lg:top-24 lg:order-none">
         <BrandEmblem
           weight="official"
-          className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-32 text-gold opacity-10"
+          // Hasta lg la tarjeta va a todo el ancho: la marca de agua sube junto al título.
+          className="pointer-events-none absolute -top-6 -right-8 h-40 w-32 text-gold opacity-10 lg:top-auto lg:-right-6 lg:-bottom-6"
         />
         <h2 className="relative font-display text-xl font-bold">Atención inmediata por WhatsApp</h2>
         <p className="relative text-sm text-fg-muted">
           ¿Dudas sobre tallas, disponibilidad o pedidos al mayor? Escríbenos directamente.
         </p>
         <ButtonLink
-          href={buildWhatsAppUrl(`Hola ${siteConfig.name}, quisiera realizar una consulta.`)}
+          href={whatsAppConsultUrl()}
           external
           variant="whatsapp"
           size="lg"

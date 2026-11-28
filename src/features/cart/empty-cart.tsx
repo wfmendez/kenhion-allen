@@ -54,11 +54,12 @@ export function EmptyCart({
           )}
         >
           {products.map((product) => (
-            <li key={product.id}>
+            <li key={product.id} className="flex">
+              {/* Columna a todo el alto de la fila: el precio baja al fondo y los tres comparten línea. */}
               <Link
                 href={productPath(product.slug)}
                 onClick={onNavigate}
-                className="group flex flex-col gap-2 rounded-control"
+                className="group flex w-full flex-col gap-2 rounded-control"
               >
                 <span className="relative photo-studio block aspect-square overflow-hidden rounded-control">
                   <Image
@@ -70,10 +71,10 @@ export function EmptyCart({
                     className="object-cover mix-blend-multiply transition-transform duration-500 ease-lux motion-safe:group-hover:scale-[1.03]"
                   />
                 </span>
-                <span className="line-clamp-2 text-xs leading-snug font-medium text-fg group-hover:text-gold">
+                <span className="line-clamp-3 text-xs leading-snug font-medium text-fg group-hover:text-gold">
                   {product.name}
                 </span>
-                <Price cents={product.priceCents} size="sm" className="-mt-1" />
+                <Price cents={product.priceCents} size="sm" className="mt-auto" />
               </Link>
             </li>
           ))}

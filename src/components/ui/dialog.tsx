@@ -124,12 +124,17 @@ function BaseDialog({
           <button
             type="button"
             onClick={onClose}
-            className="ml-auto grid size-10 place-items-center rounded-full text-fg-muted transition-colors hover:bg-surface hover:text-gold"
+            className={cn(
+              'ml-auto grid size-10 place-items-center rounded-full text-fg-muted transition-colors hover:bg-surface hover:text-gold',
+              // Flotante, puede quedar sobre una foto (lightbox): lleva fondo propio.
+              hideTitle && 'bg-ink/75 text-fg backdrop-blur',
+            )}
           >
             <Icon name="close" label="Cerrar" />
           </button>
         </div>
-        <div className={cn('flex-1 overflow-y-auto p-6', hideTitle && 'pr-16')}>{children}</div>
+        {/* Sin título visible, cada contenido deja sitio a la X donde la necesite (no toda la columna). */}
+        <div className="flex-1 overflow-y-auto p-6">{children}</div>
         {footer ? (
           <div className="shrink-0 border-t border-line bg-surface-raised px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {footer}

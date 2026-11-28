@@ -80,16 +80,22 @@ export function CheckoutContent() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10">
       {/* Móvil: el total arriba, sin bajar 2.700px; el detalle se despliega. */}
       <details className="group card lg:hidden">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-display text-2xs font-bold tracking-label uppercase [&::-webkit-details-marker]:hidden">
+        {/* Etiqueta corta en mayúsculas y el recuento en texto normal debajo: no se parte. */}
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
             <Icon
               name="chevronDown"
               size={16}
               className="shrink-0 text-gold transition-transform group-open:rotate-180"
             />
-            Ver resumen ({describeQuantity(totals)})
+            <span className="flex flex-col">
+              <span className="font-display text-2xs font-bold tracking-label uppercase">
+                Ver resumen
+              </span>
+              <span className="text-xs text-fg-muted">{describeQuantity(totals)}</span>
+            </span>
           </span>
-          <span className="font-display text-base text-gold tabular-nums">
+          <span className="font-display text-base font-extrabold text-gold tabular-nums">
             {formatUSD(totals.totalCents)}
           </span>
         </summary>

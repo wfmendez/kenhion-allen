@@ -57,15 +57,19 @@ export function CartDrawer() {
             <ButtonLink href={checkoutPath} size="lg" fullWidth onClick={closeDrawer}>
               Finalizar compra
             </ButtonLink>
-            <div className="flex items-center justify-between gap-3 text-sm">
+            {/*
+              Dos acciones secundarias: en una fila cuando caben sin partirse; si no (móvil), una
+              debajo de la otra, cada una en su línea.
+            */}
+            <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm">
               <Link
                 href={cartPath}
                 onClick={closeDrawer}
-                className="inline-flex min-h-11 items-center font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
+                className="inline-flex min-h-11 items-center font-medium whitespace-nowrap text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
               >
                 Ver cesta completa
               </Link>
-              <WhatsAppCheckoutButton className="-mr-2" />
+              <WhatsAppCheckoutButton className="-ml-2 sm:-mr-2 sm:ml-0" />
             </div>
           </div>
         )

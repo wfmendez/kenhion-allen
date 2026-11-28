@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Modal } from '@/components/ui/dialog';
 import { Icon } from '@/components/ui/icon';
-import type { GalleryImage } from '@/data/gallery';
+import { DEFAULT_GALLERY_FOCUS, type GalleryImage } from '@/data/gallery';
 import { cn } from '@/lib/cn';
 import { PHOTO_QUALITY } from '@/lib/images';
 
@@ -64,6 +64,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
                       : '(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 50vw'
                   }
                   quality={PHOTO_QUALITY}
+                  style={{ objectPosition: img.focus ?? DEFAULT_GALLERY_FOCUS }}
                   className="object-cover transition-transform duration-500 ease-lux motion-safe:group-hover:scale-105"
                 />
                 <span className="absolute inset-0 grid place-items-center bg-ink/60 font-display text-2xs font-bold tracking-label text-gold uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">

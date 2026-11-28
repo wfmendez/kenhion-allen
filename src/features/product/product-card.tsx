@@ -80,7 +80,11 @@ export function ProductCard({
         <p className="font-display text-2xs font-bold tracking-label text-fg-subtle uppercase">
           {product.gender}
         </p>
-        <h3 className="line-clamp-2 min-h-[2.5em] font-display text-base leading-tight font-bold sm:text-lg">
+        {/*
+          El nombre se lee entero (3 líneas como mucho en móvil) y el precio va pegado a él; el
+          espacio sobrante de la fila queda encima de los controles, que se alinean al fondo.
+        */}
+        <h3 className="line-clamp-3 font-display text-base leading-tight font-bold sm:text-lg">
           <Link href={href} className="hover:text-gold">
             {product.name}
           </Link>

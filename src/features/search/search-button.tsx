@@ -74,8 +74,10 @@ export function SearchButton() {
         <Icon name="search" label="Buscar prendas" />
       </button>
       <Modal open={open} onClose={close} title="Buscar prendas" hideTitle placement="top">
+        {/* El campo deja sitio a la X de cerrar; los resultados usan todo el ancho. */}
         <form
           role="search"
+          className="pr-12"
           onSubmit={(e) => {
             e.preventDefault();
             close();
@@ -95,7 +97,8 @@ export function SearchButton() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="¿Qué estás buscando?"
               autoFocus
-              className="w-full rounded-full border border-line-strong bg-ink py-3.5 pr-4 pl-12 text-base transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none"
+              // Sin la X nativa de borrar: junto a la X de cerrar eran dos X iguales en la misma fila.
+              className="w-full rounded-full border border-line-strong bg-ink py-3.5 pr-4 pl-12 text-base transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
           </label>
         </form>

@@ -27,7 +27,7 @@ export function WhatsAppCheckoutButton({ className }: { className?: string }) {
       )}
     >
       <Icon name="whatsapp" size={18} className="shrink-0" />
-      <span>
+      <span className="whitespace-nowrap">
         Pedido rápido por WhatsApp{' '}
         <span className="block text-xs font-normal text-fg-subtle">sin comprobante PDF</span>
       </span>

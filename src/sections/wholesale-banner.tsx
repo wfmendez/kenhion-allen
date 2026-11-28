@@ -11,7 +11,8 @@ import { shopPath } from '@/lib/routes';
  */
 export function WholesaleBanner() {
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6">
+    // w-full: dentro de un contenedor flex-col, mx-auto sin ancho encogería la banda a su contenido.
+    <section className="mx-auto w-full max-w-7xl px-4 sm:px-6">
       <div className="relative isolate overflow-hidden rounded-card bg-red bg-[radial-gradient(120%_140%_at_0%_0%,var(--color-red)_0%,var(--color-red-deep)_100%)] px-6 py-12 text-on-accent ring-1 ring-gold/30 on-red ring-inset sm:px-12">
         <BrandEmblem
           weight="official"
