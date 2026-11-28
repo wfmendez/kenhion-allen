@@ -7,16 +7,24 @@ import { controlClasses, SelectChevron } from '@/components/ui/field';
 import { Price } from '@/components/ui/price';
 import { SIZES, type Size } from '@/config/business';
 import { QuantityPicker } from '@/features/product/quantity-picker';
+import { formatUSD } from '@/lib/money';
 import { productPath } from '@/lib/routes';
 import { useCart } from './cart-context';
+import { getLineId } from './cart-reducer';
 import type { ResolvedCartLine } from './pricing';
 
 export function CartLineItem({
   line,
   onNavigate,
+  onRemove,
+  onSizeChange,
 }: {
   line: ResolvedCartLine;
   onNavigate?: () => void;
+  /** Se llama justo antes de quitar la línea (Eliminar o cantidad a 0), para mover el foco. */
+  onRemove?: () => void;
+  /** Se llama con el lineId de la talla nueva antes de cambiarla (la fila se remonta). */
+  onSizeChange?: (nextLineId: string) => void;
 }) {
   const { setQty, changeSize, removeItem, collections } = useCart();
   const { product } = line;
@@ -46,6 +54,7 @@ export function CartLineItem({
               href={productPath(product.slug)}
               onClick={onNavigate}
               className="block truncate font-display text-sm font-bold hover:text-gold"
+              data-cart-line-name=""
             >
               {product.name}
             </Link>
@@ -60,7 +69,10 @@ export function CartLineItem({
           </div>
           <button
             type="button"
-            onClick={() => removeItem(line.lineId)}
+            onClick={() => {
+              onRemove?.();
+              removeItem(line.lineId);
+            }}
             className="grid size-8 shrink-0 place-items-center rounded-full text-fg-subtle hover:bg-surface hover:text-red-light"
           >
             <Icon
@@ -77,7 +89,12 @@ export function CartLineItem({
             <span className="relative">
               <select
                 value={line.size}
-                onChange={(e) => changeSize(line.lineId, e.target.value as Size)}
+                data-cart-size-select={line.lineId}
+                onChange={(e) => {
+                  const size = e.target.value as Size;
+                  onSizeChange?.(getLineId({ ...line, size }));
+                  changeSize(line.lineId, size);
+                }}
                 className={controlClasses({
                   size: 'sm',
                   className: 'appearance-none font-display font-bold',
@@ -96,11 +113,21 @@ export function CartLineItem({
             size="sm"
             value={line.qty}
             min={0}
-            onChange={(qty) => setQty(line.lineId, qty)}
+            onChange={(qty) => {
+              if (qty <= 0) onRemove?.();
+              setQty(line.lineId, qty);
+            }}
             label={`${product.name} ${line.colorOption.name} talla ${line.size}`}
           />
         </div>
-        <Price cents={line.lineTotalCents} size="sm" />
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <Price cents={line.lineTotalCents} size="sm" />
+          {line.qty > 1 ? (
+            <span className="text-xs text-fg-subtle tabular-nums">
+              {line.qty} × {formatUSD(product.priceCents)}
+            </span>
+          ) : null}
+        </p>
       </div>
     </li>
   );

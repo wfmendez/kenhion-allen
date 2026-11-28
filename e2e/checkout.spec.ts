@@ -19,8 +19,12 @@ test.describe('checkout con comprobante PDF', () => {
 
   test('ofrece las formas de envío y pago vigentes', async ({ page }) => {
     await page.goto('/checkout');
-    await expect(page.getByLabel('¿Cómo lo recibes?').getByRole('option')).toHaveText([
-      'Selecciona una opción',
+    const shipping = page.getByRole('group', { name: '¿Cómo lo recibes?' }).getByRole('radio');
+    await expect(shipping).toHaveCount(6);
+    const shippingNames = await shipping.evaluateAll((radios) =>
+      radios.map((r) => (r as HTMLInputElement).value),
+    );
+    expect(shippingNames).toEqual([
       'MRW',
       'Zoom',
       'Tealca',
@@ -28,8 +32,12 @@ test.describe('checkout con comprobante PDF', () => {
       'Delivery en Maracay',
       'Entrega personal en Maracay',
     ]);
-    await expect(page.getByLabel('Método de pago').getByRole('option')).toHaveText([
-      'Selecciona un método',
+    const payment = page.getByRole('group', { name: 'Método de pago' }).getByRole('radio');
+    await expect(payment).toHaveCount(4);
+    const paymentNames = await payment.evaluateAll((radios) =>
+      radios.map((r) => (r as HTMLInputElement).value),
+    );
+    expect(paymentNames).toEqual([
       'Pago Móvil',
       'Transferencia en Bolívares',
       'Binance',
@@ -55,8 +63,8 @@ test.describe('checkout con comprobante PDF', () => {
     await page.getByLabel('Estado').selectOption('Mérida');
     await page.getByLabel('Ciudad').fill('Mérida');
     await page.getByLabel('Dirección').fill('Av. Las Américas, residencias Añil, apto 4-B');
-    await page.getByLabel('¿Cómo lo recibes?').selectOption('T-envíos');
-    await page.getByLabel('Método de pago').selectOption('Binance');
+    await page.getByRole('radio', { name: 'T-envíos' }).check({ force: true });
+    await page.getByRole('radio', { name: 'Binance' }).check({ force: true });
     await page.getByRole('button', { name: 'Confirmar pedido' }).click();
 
     await expect(page).toHaveURL(/\/checkout\/confirmacion$/);

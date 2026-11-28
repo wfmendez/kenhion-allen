@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { useToast } from '@/components/ui/toast';
 import { WHOLESALE_PERCENT, type Size } from '@/config/business';
+import { formatUnits } from '@/lib/format-list';
 import { getProductColor, type Collection, type Product } from '@/lib/schemas/product';
 import { dispatchCart, getCartSnapshot, getServerCartSnapshot, subscribeCart } from './cart-store';
 import {
@@ -39,6 +40,11 @@ interface CartContextValue {
   /** Catálogo disponible en el cliente (lo inyecta el layout). */
   products: Product[];
   collections: Collection[];
+  /**
+   * false en el servidor y durante la hidratación: la cesta real (localStorage) todavía no se
+   * ha leído. Mientras tanto no se debe mostrar "Tu cesta está vacía".
+   */
+  hydrated: boolean;
   lines: ResolvedCartLine[];
   totals: CartTotals;
   addItem: (
@@ -61,6 +67,10 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+const noopSubscribe = () => () => {};
+const clientHydrated = () => true;
+const serverHydrated = () => false;
+
 export function CartProvider({
   products,
   collections,
@@ -75,6 +85,7 @@ export function CartProvider({
   const [announcement, setAnnouncement] = useState<CartAnnouncement | null>(null);
   const announcementId = useRef(0);
   const state = useSyncExternalStore(subscribeCart, getCartSnapshot, getServerCartSnapshot);
+  const hydrated = useSyncExternalStore(noopSubscribe, clientHydrated, serverHydrated);
 
   const lines = useMemo(() => resolveCartLines(state.lines, products), [state.lines, products]);
   const totals = useMemo(() => calculateTotals(lines), [lines]);
@@ -88,7 +99,7 @@ export function CartProvider({
       const nowWholesale = calculateTotals(
         resolveCartLines(getCartSnapshot().lines, products),
       ).isWholesale;
-      const added = `Añadido: ${product.name} · ${getProductColor(product, color).name} · Talla ${size}${qty > 1 ? ` · ${qty} uds` : ''}`;
+      const added = `Añadido: ${product.name} · ${getProductColor(product, color).name} · Talla ${size}${qty > 1 ? ` · ${formatUnits(qty)}` : ''}`;
       const wholesale =
         !wasWholesale && nowWholesale
           ? `¡Precio al mayor activado! ${WHOLESALE_PERCENT}% de descuento aplicado`
@@ -111,6 +122,7 @@ export function CartProvider({
     () => ({
       products,
       collections,
+      hydrated,
       lines,
       totals,
       addItem,
@@ -126,7 +138,7 @@ export function CartProvider({
         setAnnouncement(null);
       },
     }),
-    [products, collections, lines, totals, addItem, isDrawerOpen, announcement],
+    [products, collections, hydrated, lines, totals, addItem, isDrawerOpen, announcement],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

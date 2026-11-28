@@ -166,3 +166,96 @@ export function Select({
     </Field>
   );
 }
+
+/**
+ * Grupo de opciones como tarjetas seleccionables (pocas opciones que conviene ver de entrada):
+ * <fieldset> con <legend>, y ayuda y error asociados con aria-describedby como en Field.
+ * Las opciones son `RadioCard` (o subgrupos `RadioCardSubgroup`) dentro de `children`.
+ */
+export function RadioCardGroup({
+  legend,
+  hint,
+  error,
+  children,
+  className,
+}: {
+  legend: string;
+  hint?: string;
+  error?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const id = useId();
+  const hintId = hint ? `${id}-hint` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+  return (
+    <fieldset aria-describedby={describedBy} className={cn('flex flex-col gap-3', className)}>
+      <legend className="mb-1.5 text-sm font-medium text-fg">{legend}</legend>
+      {children}
+      {hint ? (
+        <p id={hintId} className="text-xs text-fg-subtle">
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p id={errorId} className="flex items-center gap-1.5 text-xs font-medium text-red-light">
+          <Icon name="alert" size={14} className="shrink-0" />
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
+/** Subgrupo con título dentro de un RadioCardGroup (p. ej. "Agencia nacional", "En Maracay"). */
+export function RadioCardSubgroup({
+  legend,
+  children,
+  className,
+}: {
+  legend: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-2 font-display text-2xs font-bold tracking-label text-fg-muted uppercase">
+        {legend}
+      </legend>
+      <div className={className}>{children}</div>
+    </fieldset>
+  );
+}
+
+/**
+ * Opción de un RadioCardGroup: radio nativo (oculto visualmente, sigue siendo el control) dentro
+ * de un <label> que hace de tarjeta. Seleccionada: borde dorado y tinte dorado (el dorado sólido
+ * queda para la acción principal).
+ */
+export function RadioCard({
+  label,
+  invalid = false,
+  className,
+  ...props
+}: Omit<ComponentProps<'input'>, 'type'> & { label: string; invalid?: boolean }) {
+  return (
+    <label
+      className={cn(
+        'group flex min-h-12 cursor-pointer items-center gap-3 rounded-control border bg-ink px-4 py-3 text-sm text-fg-muted transition-[color,background-color,border-color,box-shadow] duration-200 ease-lux',
+        'hover:border-fg-subtle hover:text-fg has-checked:border-gold has-checked:bg-gold-tint has-checked:text-fg has-focus-visible:shadow-focus',
+        invalid ? 'border-red-light' : 'border-line-strong',
+        className,
+      )}
+    >
+      <input type="radio" className="peer sr-only" {...props} />
+      <span
+        aria-hidden
+        className="grid size-4 shrink-0 place-items-center rounded-full border border-line-strong group-has-checked:border-gold"
+      >
+        <span className="size-2 scale-0 rounded-full bg-gold transition-transform duration-200 ease-lux group-has-checked:scale-100" />
+      </span>
+      <span className="leading-snug">{label}</span>
+    </label>
+  );
+}

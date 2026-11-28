@@ -59,6 +59,14 @@ export const colorDescriptions: Record<ColorToken, string> = {
 export const contrastPairs: { fg: ColorToken; bg: ColorToken; min: number; use: string }[] = [
   { fg: 'fg', bg: 'ink', min: 4.5, use: 'Texto principal' },
   { fg: 'fg', bg: 'surface-raised', min: 4.5, use: 'Texto en modales' },
+  { fg: 'fg-muted', bg: 'surface-raised', min: 4.5, use: 'Texto secundario en la cesta lateral' },
+  { fg: 'fg-subtle', bg: 'surface-raised', min: 4.5, use: 'Notas pequeñas en la cesta lateral' },
+  {
+    fg: 'gold',
+    bg: 'surface-raised',
+    min: 4.5,
+    use: 'Total y enlaces dorados en la cesta lateral',
+  },
   { fg: 'fg-muted', bg: 'ink', min: 4.5, use: 'Texto secundario' },
   { fg: 'fg-muted', bg: 'surface', min: 4.5, use: 'Texto secundario en tarjetas' },
   { fg: 'fg-subtle', bg: 'surface', min: 4.5, use: 'Texto terciario en tarjetas' },

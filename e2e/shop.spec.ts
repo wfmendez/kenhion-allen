@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { captureWindowOpen, openedUrls, readCart, seedCart } from './helpers';
+import {
+  captureWindowOpen,
+  expectNoHorizontalScroll,
+  openedUrls,
+  readCart,
+  seedCart,
+} from './helpers';
 
 test('los filtros de la tienda viven en la URL', async ({ page }) => {
   await page.goto('/tienda?genero=caballero&orden=precio-desc');
@@ -131,4 +137,39 @@ test('el pedido rápido por WhatsApp arma el mensaje correcto', async ({ page })
   expect(message).toContain('Color: Negro');
   // 6 × $24.37 = $146.22; −15% ($21.93) = $124.29
   expect(message).toContain('*TOTAL A PAGAR: $124.29 USD*');
+});
+
+test('al eliminar una prenda o vaciar la cesta, el foco no se pierde y se anuncia', async ({
+  page,
+}) => {
+  await seedCart(page, [
+    { productId: 12, color: 'verde', size: 'L', qty: 1 },
+    { productId: 11, color: 'negro', size: 'M', qty: 1 },
+  ]);
+  await page.goto('/carrito');
+  await expectNoHorizontalScroll(page);
+  const region = page.getByRole('region', { name: 'Prendas en la cesta' });
+  await region.getByRole('button', { name: /^Eliminar Franela/ }).click();
+  await expect(region.getByRole('listitem')).toHaveCount(1);
+  await expect(region.getByRole('link', { name: 'Short de caballero' })).toBeFocused();
+  await expect(page.getByRole('status').filter({ hasText: /^Eliminado: Franela/ })).toHaveCount(1);
+
+  // Vaciar pide confirmación y deja el foco en el estado vacío.
+  await page.getByRole('button', { name: 'Vaciar cesta' }).click();
+  const confirm = page.getByRole('dialog', { name: '¿Vaciar la cesta?' });
+  await expect(confirm).toContainText('Se quitarán 1 artículo');
+  await confirm.getByRole('button', { name: 'Vaciar cesta' }).click();
+  await expect(page.getByRole('main').getByText('Tu cesta está vacía')).toBeFocused();
+  expect(await readCart(page)).toEqual([]);
+});
+
+test('cambiar la talla con el teclado mantiene el foco en el selector', async ({ page }) => {
+  await seedCart(page, [{ productId: 11, color: 'negro', size: 'M', qty: 1 }]);
+  await page.goto('/carrito');
+  const select = page.getByRole('region', { name: 'Prendas en la cesta' }).getByRole('combobox');
+  await select.focus();
+  await select.selectOption('L');
+  await expect(select).toHaveValue('L');
+  await expect(select).toBeFocused();
+  expect(await readCart(page)).toEqual([{ productId: 11, color: 'negro', size: 'L', qty: 1 }]);
 });

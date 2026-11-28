@@ -1,15 +1,18 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ButtonLink } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/dialog';
 import { Icon } from '@/components/ui/icon';
 import { WhatsAppCheckoutButton } from '@/features/checkout/whatsapp-checkout-button';
-import { cartPath, checkoutPath, shopPath } from '@/lib/routes';
+import { cartPath, checkoutPath } from '@/lib/routes';
 import { useCart, type CartAnnouncement } from './cart-context';
 import { CartLineItem } from './cart-line-item';
 import { CartTotalsList, WholesaleProgress } from './cart-summary';
+import { EmptyCart } from './empty-cart';
 import { describeQuantity } from './pricing';
+import { useCartFocus } from './use-cart-focus';
 
 /**
  * Región viva dentro de la cesta: lo que queda fuera de un <dialog> modal es inerte y no se
@@ -38,39 +41,60 @@ function CartAnnouncer({
 
 export function CartDrawer() {
   const { lines, totals, isDrawerOpen, announcement, closeDrawer } = useCart();
+  const { containerRef, status, lineRemoved, sizeChanged } = useCartFocus(lines);
+  const empty = lines.length === 0;
 
   return (
-    <Drawer open={isDrawerOpen} onClose={closeDrawer} title="Cesta de compras">
-      <CartAnnouncer open={isDrawerOpen} announcement={announcement} />
-      {lines.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 py-16 text-center">
-          <Icon name="bag" size={40} className="text-gold" />
-          <p className="text-fg">Tu cesta está vacía.</p>
-          <p className="text-sm text-fg-muted">Explora las colecciones y elige tus prendas.</p>
-          <ButtonLink href={shopPath} variant="outline" onClick={closeDrawer}>
-            Ir a la tienda
-          </ButtonLink>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-5">
-          <WholesaleProgress totals={totals} />
-          <ul>
-            {lines.map((line) => (
-              <CartLineItem key={line.lineId} line={line} onNavigate={closeDrawer} />
-            ))}
-          </ul>
-          <CartTotalsList totals={totals} />
+    <Drawer
+      open={isDrawerOpen}
+      onClose={closeDrawer}
+      title="Cesta de compras"
+      footer={
+        empty ? null : (
+          // Pie fijo: el total y la acción principal siempre a la vista, aunque haya muchas líneas.
           <div className="flex flex-col gap-3">
+            <CartTotalsList totals={totals} compact />
             <ButtonLink href={checkoutPath} size="lg" fullWidth onClick={closeDrawer}>
               Finalizar compra
             </ButtonLink>
-            <ButtonLink href={cartPath} variant="outline" fullWidth onClick={closeDrawer}>
-              Ver cesta completa
-            </ButtonLink>
-            <WhatsAppCheckoutButton variant="quick" />
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <Link
+                href={cartPath}
+                onClick={closeDrawer}
+                className="inline-flex min-h-11 items-center font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
+              >
+                Ver cesta completa
+              </Link>
+              <WhatsAppCheckoutButton className="-mr-2" />
+            </div>
           </div>
-        </div>
-      )}
+        )
+      }
+    >
+      <CartAnnouncer open={isDrawerOpen} announcement={announcement} />
+      <p role="status" className="sr-only">
+        {status}
+      </p>
+      <div ref={containerRef}>
+        {empty ? (
+          <EmptyCart compact onNavigate={closeDrawer} />
+        ) : (
+          <div className="flex flex-col gap-2">
+            <WholesaleProgress totals={totals} />
+            <ul>
+              {lines.map((line, index) => (
+                <CartLineItem
+                  key={line.lineId}
+                  line={line}
+                  onNavigate={closeDrawer}
+                  onRemove={() => lineRemoved(line, index)}
+                  onSizeChange={sizeChanged}
+                />
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </Drawer>
   );
 }

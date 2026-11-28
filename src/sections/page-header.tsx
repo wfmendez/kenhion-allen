@@ -68,6 +68,8 @@ export function PageHeader({
   crumbs,
   image,
   tagline,
+  compact = false,
+  children,
 }: {
   title: ReactNode;
   eyebrow?: string;
@@ -77,6 +79,13 @@ export function PageHeader({
   image?: { src: string; alt: string };
   /** Línea en script bajo la descripción (solo para el eslogan). */
   tagline?: string;
+  /**
+   * Cabecera baja para el flujo de compra (cesta, checkout, confirmación): menos aire, H1 menor
+   * y sin descripción en móvil, para que lo esencial quede en el primer pantallazo.
+   */
+  compact?: boolean;
+  /** Contenido bajo el título (p. ej. el indicador de pasos de la compra). */
+  children?: ReactNode;
 }) {
   const trail = [{ name: 'Inicio', path: '/' }, ...crumbs];
   return (
@@ -109,18 +118,31 @@ export function PageHeader({
       ) : (
         <div aria-hidden className="absolute inset-0 glow-gold" />
       )}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-12 sm:px-6 sm:py-16">
+      <div
+        className={cn(
+          'relative mx-auto flex w-full max-w-7xl flex-col px-4 sm:px-6',
+          compact ? 'gap-3 py-6 sm:py-8' : 'gap-4 py-12 sm:py-16',
+        )}
+      >
         <Breadcrumbs trail={trail} />
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        <h1 className="font-display text-[1.75rem] leading-[1.05] font-extrabold tracking-display uppercase sm:text-5xl">
+        <h1
+          className={cn(
+            'font-display leading-[1.05] font-extrabold tracking-display uppercase',
+            compact ? 'text-2xl sm:text-3xl' : 'text-[1.75rem] sm:text-5xl',
+          )}
+        >
           {title}
         </h1>
-        {description ? <p className="max-w-2xl text-fg-muted">{description}</p> : null}
+        {description ? (
+          <p className={cn('max-w-2xl text-fg-muted', compact && 'max-sm:hidden')}>{description}</p>
+        ) : null}
         {tagline ? (
           <p className="text-gold-gradient self-start font-script text-3xl sm:text-4xl">
             {tagline}
           </p>
         ) : null}
+        {children ? <div className={compact ? 'mt-1' : 'mt-2'}>{children}</div> : null}
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 rule-gold" />
     </div>

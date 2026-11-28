@@ -3,6 +3,7 @@ import { PAYMENT_METHODS, SHIPPING_CARRIERS } from '@/config/business';
 import { mainNav, shopNav } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { Icon } from '@/components/ui/icon';
+import { whatsAppChatUrl } from '@/lib/whatsapp';
 import { BrandEmblem } from './brand-emblem';
 
 const linkClass = 'text-sm text-fg-muted transition-colors hover:text-gold';
@@ -64,7 +65,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href={`https://wa.me/${contact.whatsappNumber}`}
+                href={whatsAppChatUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex gap-2 hover:text-gold"

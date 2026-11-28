@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CheckoutContent } from '@/features/checkout/checkout-content';
+import { CheckoutSteps } from '@/features/checkout/checkout-steps';
 import { cartPath, checkoutPath } from '@/lib/routes';
 import { PageHeader } from '@/sections/page-header';
 
@@ -18,8 +19,11 @@ export default function CheckoutPage() {
           { name: 'Cesta', path: cartPath },
           { name: 'Finalizar compra', path: checkoutPath },
         ]}
-      />
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        compact
+      >
+        <CheckoutSteps current={2} />
+      </PageHeader>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <CheckoutContent />
       </div>
     </>

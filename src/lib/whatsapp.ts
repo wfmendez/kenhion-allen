@@ -7,3 +7,8 @@ export function buildWhatsAppUrl(
 ): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
+
+/** Enlace wa.me para abrir el chat sin mensaje predefinido (footer, contacto). */
+export function whatsAppChatUrl(phone: string = siteConfig.contact.whatsappNumber): string {
+  return `https://wa.me/${phone}`;
+}

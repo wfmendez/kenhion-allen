@@ -1,7 +1,7 @@
 import { ButtonLink } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { siteConfig } from '@/config/site';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppUrl, whatsAppChatUrl } from '@/lib/whatsapp';
 
 export function ContactDetails() {
   const { contact, location } = siteConfig;
@@ -15,7 +15,7 @@ export function ContactDetails() {
       icon: 'whatsapp',
       title: 'Teléfono / WhatsApp',
       value: contact.whatsappDisplay,
-      href: `https://wa.me/${contact.whatsappNumber}`,
+      href: whatsAppChatUrl(),
     },
     { icon: 'mail', title: 'Correo', value: contact.email, href: `mailto:${contact.email}` },
   ];

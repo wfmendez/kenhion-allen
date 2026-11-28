@@ -1,6 +1,6 @@
 import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { cn } from '@/lib/cn';
-import { formatUSD } from '@/lib/money';
+import { formatUSD, percentOf } from '@/lib/money';
 import { describeQuantity, type CartTotals } from './pricing';
 
 /** Barra de progreso hacia el descuento al mayor. */
@@ -26,6 +26,11 @@ export function WholesaleProgress({ totals }: { totals: CartTotals }) {
           </>
         )}
       </p>
+      <p className={cn('mt-1 text-xs', totals.isWholesale ? 'text-success' : 'text-fg-subtle')}>
+        {totals.isWholesale
+          ? `Ahorras ${formatUSD(totals.discountCents)} en este pedido.`
+          : `Con el ${WHOLESALE_PERCENT}% ahorrarías ${formatUSD(percentOf(totals.subtotalCents, WHOLESALE.rate))} sobre lo que ya llevas.`}
+      </p>
       <div
         role="progressbar"
         aria-label="Progreso hacia el descuento al mayor"
@@ -46,9 +51,25 @@ export function WholesaleProgress({ totals }: { totals: CartTotals }) {
   );
 }
 
-export function CartTotalsList({ totals }: { totals: CartTotals }) {
+/** Totales que se muestran: los de la cesta viva o los guardados en un pedido confirmado. */
+export type TotalsSummary = Pick<
+  CartTotals,
+  'itemCount' | 'wholesalePieces' | 'subtotalCents' | 'discountCents' | 'totalCents' | 'isWholesale'
+>;
+
+/**
+ * Subtotal, descuento al mayor y total. `compact` reduce el espacio y la cifra del total para
+ * el pie fijo de la cesta lateral.
+ */
+export function CartTotalsList({
+  totals,
+  compact = false,
+}: {
+  totals: TotalsSummary;
+  compact?: boolean;
+}) {
   return (
-    <dl className="flex flex-col gap-2 text-sm">
+    <dl className={cn('flex flex-col text-sm tabular-nums', compact ? 'gap-1' : 'gap-2')}>
       <div className="flex justify-between text-fg-muted">
         <dt>Subtotal ({describeQuantity(totals)})</dt>
         <dd>{formatUSD(totals.subtotalCents)}</dd>
@@ -59,9 +80,16 @@ export function CartTotalsList({ totals }: { totals: CartTotals }) {
           <dd>−{formatUSD(totals.discountCents)}</dd>
         </div>
       ) : null}
-      <div className="mt-2 flex items-baseline justify-between border-t border-line pt-3">
+      <div
+        className={cn(
+          'flex items-baseline justify-between border-t border-line',
+          compact ? 'mt-1 pt-2' : 'mt-2 pt-3',
+        )}
+      >
         <dt className="font-display text-xs font-bold tracking-label uppercase">Total</dt>
-        <dd className="font-display text-2xl font-extrabold text-gold">
+        <dd
+          className={cn('font-display font-extrabold text-gold', compact ? 'text-xl' : 'text-2xl')}
+        >
           {formatUSD(totals.totalCents)} <span className="text-xs text-fg-subtle">USD</span>
         </dd>
       </div>

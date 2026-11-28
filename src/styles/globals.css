@@ -206,6 +206,19 @@
   color: var(--color-gold);
 }
 
+/*
+ * Barra fija inferior en móvil (cesta): el body reserva su alto para que no tape el final de la
+ * página y los avisos suben por encima de ella. Fuera de capas para ganar a las utilidades.
+ */
+@media (width < 64rem) {
+  body:has([data-bottom-bar]) {
+    padding-bottom: 5.5rem;
+  }
+  body:has([data-bottom-bar]) [data-toast-region] {
+    bottom: 6rem;
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;
