@@ -1,12 +1,10 @@
+import { siteConfig } from '@/config/site';
 import { collections } from '@/data/collections';
 import { products } from '@/data/products';
 import { calculateTotals, resolveCartLines } from '@/features/cart/pricing';
 import { customerSchema } from '@/lib/schemas/customer';
-import {
-  buildOrderWhatsAppMessage,
-  buildWhatsAppMessage,
-  buildWhatsAppUrl,
-} from './build-whatsapp-message';
+import { buildWhatsAppUrl, whatsAppChatUrl, whatsAppConsultUrl } from '@/lib/whatsapp';
+import { buildOrderWhatsAppMessage, buildWhatsAppMessage } from './build-whatsapp-message';
 import { createOrder } from './create-order';
 
 function cartFor(lines: Parameters<typeof resolveCartLines>[0]) {
@@ -89,6 +87,22 @@ describe('buildWhatsAppUrl', () => {
   it('codifica el mensaje para wa.me', () => {
     expect(buildWhatsAppUrl('Hola & chao', '58400')).toBe(
       'https://wa.me/58400?text=Hola%20%26%20chao',
+    );
+  });
+});
+
+describe('whatsAppChatUrl', () => {
+  it('abre el chat sin texto predefinido', () => {
+    expect(whatsAppChatUrl('58400')).toBe('https://wa.me/58400');
+  });
+});
+
+describe('whatsAppConsultUrl', () => {
+  it('saluda con el nombre de la marca al número de la tienda', () => {
+    const url = whatsAppConsultUrl();
+    expect(url.startsWith(`https://wa.me/${siteConfig.contact.whatsappNumber}?text=`)).toBe(true);
+    expect(decodeURIComponent(url.split('text=')[1]!)).toBe(
+      `Hola ${siteConfig.name}, quisiera realizar una consulta.`,
     );
   });
 });

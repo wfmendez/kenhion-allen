@@ -1,9 +1,9 @@
-import { WHOLESALE } from '@/config/business';
 import { siteConfig } from '@/config/site';
 import type { CartTotals, ResolvedCartLine } from '@/features/cart/pricing';
 import { formatUSD } from '@/lib/money';
 import type { Order } from '@/lib/schemas/order';
 import type { Collection } from '@/lib/schemas/product';
+import { orderDiscountRate, toOrderItems } from './order-items';
 
 interface MessageItem {
   name: string;
@@ -56,23 +56,14 @@ export function buildWhatsAppMessage({
   totals: CartTotals;
   collections: Collection[];
 }): string {
-  const collectionName = new Map(collections.map((c) => [c.slug, c.name]));
-  const items = lines.map((line) => ({
-    name: line.product.name,
-    collectionName: collectionName.get(line.product.collection) ?? line.product.collection,
-    colorName: line.colorOption.name,
-    size: line.size,
-    qty: line.qty,
-    lineTotalCents: line.lineTotalCents,
-  }));
   return [
     `*NUEVO PEDIDO — ${siteConfig.name.toUpperCase()}*`,
     '',
     'Hola, quisiera procesar la compra de los siguientes productos:',
     '',
-    ...formatItemsAndTotals(items, {
+    ...formatItemsAndTotals(toOrderItems(lines, collections), {
       ...totals,
-      discountRate: totals.isWholesale ? WHOLESALE.rate : 0,
+      discountRate: orderDiscountRate(totals.isWholesale),
     }),
     '',
     'Quedo atento para coordinar los datos de envío. ¡Muchas gracias!',
@@ -103,5 +94,3 @@ export function buildOrderWhatsAppMessage(order: Order): string {
   lines.push('', 'Adjunto el comprobante de pedido en PDF.');
   return lines.join('\n');
 }
-
-export { buildWhatsAppUrl } from '@/lib/whatsapp';

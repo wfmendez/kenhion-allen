@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/button';
+import { choiceClasses } from '@/components/ui/choice';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
 import { SizeGuideButton } from '@/features/size-guide/size-guide-button';
 import { ProductGrid } from '@/features/product/product-card';
@@ -44,7 +46,7 @@ export function CatalogView({
   ];
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       {showCollectionTabs ? (
         <nav aria-label="Colecciones" className="-mx-4 overflow-x-auto px-4">
           <ul className="flex min-w-max gap-2">
@@ -55,18 +57,17 @@ export function CatalogView({
                   <Link
                     href={`${tab.href}${buildCatalogQuery(filters)}`}
                     aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-[0.7rem] font-bold tracking-[0.16em] uppercase transition-colors',
-                      active
-                        ? 'border-gold bg-gold text-ink'
-                        : 'border-line text-fg-muted hover:border-gold/60 hover:text-fg',
-                    )}
+                    className={choiceClasses({
+                      selected: active,
+                      className:
+                        'inline-flex min-h-10 items-center gap-2 rounded-full px-4 font-display text-2xs font-bold tracking-label uppercase',
+                    })}
                   >
                     {tab.label}
                     <span
                       className={cn(
-                        'rounded-full px-1.5 text-[0.6rem]',
-                        active ? 'bg-ink/15' : 'bg-surface-raised',
+                        'rounded-full px-1.5 text-2xs',
+                        active ? 'bg-gold/15' : 'bg-surface-raised',
                       )}
                     >
                       {counts[tab.slug] ?? 0}
@@ -79,86 +80,102 @@ export function CatalogView({
         </nav>
       ) : null}
 
-      <div className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Formulario GET: funciona sin JavaScript y deja la búsqueda en la URL. */}
-        <form action={basePath} method="get" role="search" className="flex flex-1 gap-2">
-          {filters.gender !== 'all' ? (
-            <input type="hidden" name="genero" value={filters.gender.toLowerCase()} />
-          ) : null}
-          {filters.sort !== 'featured' ? (
-            <input type="hidden" name="orden" value={sortToParam(filters.sort)} />
-          ) : null}
-          <label className="relative flex-1">
-            <span className="sr-only">Buscar prendas</span>
-            <Icon
-              name="search"
-              size={18}
-              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
-            />
-            <input
-              type="search"
-              name="q"
-              defaultValue={filters.query}
-              placeholder="Buscar: short, franela, conjunto…"
-              className="w-full rounded-full border border-line bg-ink py-2.5 pr-4 pl-11 text-sm placeholder:text-fg-subtle focus:border-gold focus:outline-none"
-            />
-          </label>
-        </form>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-fg-subtle">Género:</span>
-          {genderOptions.map((opt) => {
-            const active = filters.gender === opt.value;
-            return (
-              <Link
-                key={opt.value}
-                href={`${basePath}${buildCatalogQuery({ ...filters, gender: opt.value })}`}
-                aria-current={active ? 'true' : undefined}
-                className={cn(
-                  'rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-                  active ? 'bg-gold/15 text-gold' : 'text-fg-muted hover:text-fg',
-                )}
-              >
-                {opt.label}
-              </Link>
-            );
-          })}
+      {/* Barra ligera: filetes arriba y abajo en lugar de caja (para 3 prendas, la caja pesaba más que el catálogo). */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-line py-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-xs text-fg-subtle" aria-live="polite">
+            {results.length} {results.length === 1 ? 'prenda' : 'prendas'}
+            {filters.query ? (
+              <>
+                {' '}
+                para <strong className="text-fg">“{filters.query}”</strong>
+              </>
+            ) : null}
+          </p>
+          <div
+            role="group"
+            aria-label="Género"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+          >
+            {genderOptions.map((opt) => {
+              const active = filters.gender === opt.value;
+              return (
+                <Link
+                  key={opt.value}
+                  href={`${basePath}${buildCatalogQuery({ ...filters, gender: opt.value })}`}
+                  aria-current={active ? 'true' : undefined}
+                  className={choiceClasses({
+                    selected: active,
+                    className:
+                      'inline-flex min-h-10 shrink-0 items-center rounded-full px-4 text-xs font-medium',
+                  })}
+                >
+                  {opt.label}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 sm:w-auto">
           <SortSelect
             basePath={basePath}
             filters={filters}
             options={Object.entries(sortLabels) as [SortOption, string][]}
           />
-          <SizeGuideButton />
+          {/* Formulario GET: funciona sin JavaScript y deja la búsqueda en la URL. */}
+          <form action={basePath} method="get" role="search" className="w-full sm:w-64 lg:w-72">
+            {filters.gender !== 'all' ? (
+              <input type="hidden" name="genero" value={filters.gender.toLowerCase()} />
+            ) : null}
+            {filters.sort !== 'featured' ? (
+              <input type="hidden" name="orden" value={sortToParam(filters.sort)} />
+            ) : null}
+            <label className="relative block">
+              <span className="sr-only">Buscar prendas</span>
+              <Icon
+                name="search"
+                size={16}
+                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
+              />
+              {/*
+                La página se reutiliza entre /tienda?q=a y /tienda?q=b (Next no incluye la búsqueda en
+                la key del segmento): la key recrea el campo para que muestre la consulta actual.
+              */}
+              <input
+                key={filters.query}
+                type="search"
+                name="q"
+                defaultValue={filters.query}
+                placeholder="Buscar: short, franela, conjunto…"
+                className="w-full rounded-full border border-line-strong bg-ink py-2 pr-4 pl-10 text-sm transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none"
+              />
+            </label>
+          </form>
+          {/* En móvil la guía está en la ficha, junto a la talla: aquí solo ocuparía una fila más. */}
+          <div className="hidden sm:block">
+            <SizeGuideButton />
+          </div>
         </div>
       </div>
-
-      <p className="text-sm text-fg-muted" aria-live="polite">
-        {results.length} {results.length === 1 ? 'prenda' : 'prendas'}
-        {filters.query ? (
-          <>
-            {' '}
-            para <strong className="text-fg">“{filters.query}”</strong>
-          </>
-        ) : null}
-      </p>
 
       <h2 className="sr-only">Prendas</h2>
       {results.length > 0 ? (
         <ProductGrid products={results} collections={collections} priorityCount={4} />
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-card border border-line bg-surface px-6 py-16 text-center">
-          <Icon name="search" size={36} className="text-gold" />
-          <p className="font-display font-bold">No encontramos coincidencias</p>
-          <p className="text-sm text-fg-muted">Prueba con otra palabra o quita los filtros.</p>
-          {hasFilters ? (
-            <ButtonLink href={basePath} variant="outline">
-              Quitar filtros
-            </ButtonLink>
-          ) : null}
-        </div>
+        <EmptyState
+          icon="search"
+          title="No encontramos coincidencias"
+          action={
+            hasFilters ? (
+              <ButtonLink href={basePath} variant="outline">
+                Quitar filtros
+              </ButtonLink>
+            ) : null
+          }
+        >
+          Prueba con otra palabra o quita los filtros.
+        </EmptyState>
       )}
     </div>
   );

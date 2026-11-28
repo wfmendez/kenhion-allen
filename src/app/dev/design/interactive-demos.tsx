@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Drawer, Modal } from '@/components/ui/dialog';
 import { Input, Select } from '@/components/ui/field';
 import { useToast } from '@/components/ui/toast';
-import { PAYMENT_METHODS, SHIPPING_AGENCIES } from '@/config/business';
+import { PAYMENT_METHODS, SHIPPING_AGENCIES, WHOLESALE_PERCENT } from '@/config/business';
 
 export function OverlayDemos() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -28,7 +28,9 @@ export function OverlayDemos() {
       </Button>
       <Button
         variant="ghost"
-        onClick={() => toast('¡Precio al mayor activado! 15% de descuento aplicado', 'success')}
+        onClick={() =>
+          toast(`¡Precio al mayor activado! ${WHOLESALE_PERCENT}% de descuento aplicado`, 'success')
+        }
       >
         Toast éxito
       </Button>

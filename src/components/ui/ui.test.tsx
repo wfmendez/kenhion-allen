@@ -5,8 +5,10 @@ import { isActivePath } from '@/config/navigation';
 import { cn } from '@/lib/cn';
 import { Badge } from './badge';
 import { Button, buttonClasses } from './button';
+import { choiceClasses } from './choice';
 import { Modal } from './dialog';
-import { Input } from './field';
+import { Eyebrow } from './eyebrow';
+import { Input, Select } from './field';
 import { Price } from './price';
 import { ToastProvider, useToast } from './toast';
 
@@ -35,6 +37,22 @@ describe('Button', () => {
   });
 });
 
+describe('choiceClasses', () => {
+  it('el seleccionado usa el tinte dorado, nunca el dorado sólido de la acción', () => {
+    const selected = choiceClasses({ selected: true }).split(' ');
+    expect(selected).toContain('bg-gold-tint');
+    expect(selected).toContain('text-gold');
+    expect(selected).not.toContain('bg-gold');
+  });
+
+  it('en reposo usa el borde de control y texto secundario', () => {
+    const idle = choiceClasses({ selected: false, className: 'px-4' });
+    expect(idle).toContain('border-line-strong');
+    expect(idle).toContain('text-fg-muted');
+    expect(idle).toContain('px-4');
+  });
+});
+
 describe('Price y Badge', () => {
   it('muestra el precio formateado y el anterior tachado', () => {
     render(<Price cents={2500} compareAtCents={2800} />);
@@ -55,6 +73,39 @@ describe('Input', () => {
     const input = screen.getByLabelText('Teléfono');
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('Teléfono inválido');
+  });
+
+  it('mantiene la ayuda junto al error y no anuncia el error como alerta', () => {
+    render(<Input label="Cédula" hint="Aparece en tu comprobante" error="Escribe tu cédula" />);
+    expect(screen.getByLabelText('Cédula')).toHaveAccessibleDescription(
+      'Escribe tu cédula Aparece en tu comprobante',
+    );
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
+describe('Select', () => {
+  it('muestra el placeholder como opción vacía y una flecha decorativa', () => {
+    const { container } = render(
+      <Select label="Estado" options={['Aragua', 'Carabobo']} placeholder="Selecciona" />,
+    );
+    const select = screen.getByLabelText('Estado');
+    expect(select).toHaveValue('');
+    expect(select.className).toContain('appearance-none');
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  });
+});
+
+describe('Eyebrow', () => {
+  it('dibuja el filete rojo como decoración y lo duplica si va centrado', () => {
+    const { container } = render(<Eyebrow align="center">Colección</Eyebrow>);
+    expect(screen.getByText('Colección')).toBeInTheDocument();
+    expect(container.querySelectorAll('[aria-hidden]')).toHaveLength(2);
+  });
+
+  it('puede ir sin filete', () => {
+    const { container } = render(<Eyebrow rule="none">Al mayor</Eyebrow>);
+    expect(container.querySelectorAll('[aria-hidden]')).toHaveLength(0);
   });
 });
 
@@ -80,6 +131,30 @@ describe('Modal', () => {
     await user.click(screen.getByRole('button', { name: 'Cerrar' }));
     expect(dialog).not.toHaveAttribute('open');
   });
+
+  it('renderiza el pie fijo fuera del área con scroll', async () => {
+    const user = userEvent.setup();
+    function WithFooter() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Abrir</Button>
+          <Modal
+            open={open}
+            onClose={() => setOpen(false)}
+            title="Cesta"
+            footer={<Button>Finalizar</Button>}
+          >
+            <p>Contenido</p>
+          </Modal>
+        </>
+      );
+    }
+    render(<WithFooter />);
+    await user.click(screen.getByRole('button', { name: 'Abrir' }));
+    const footerButton = screen.getByRole('button', { name: 'Finalizar' });
+    expect(screen.getByText('Contenido').parentElement).not.toContainElement(footerButton);
+  });
 });
 
 describe('Toast', () => {
@@ -96,9 +171,10 @@ describe('Toast', () => {
       </ToastProvider>,
     );
     act(() => screen.getByRole('button', { name: 'Notificar' }).click());
-    expect(screen.getByRole('status')).toHaveTextContent('Añadido a la cesta');
+    expect(screen.getByText('Añadido a la cesta').closest('[aria-live="polite"]')).not.toBeNull();
+    expect(screen.queryAllByRole('status')).toHaveLength(0);
     act(() => vi.advanceTimersByTime(4000));
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText('Añadido a la cesta')).not.toBeInTheDocument();
     vi.useRealTimers();
   });
 

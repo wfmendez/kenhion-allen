@@ -1,4 +1,4 @@
-import { WHOLESALE } from '@/config/business';
+import { DEFAULT_SIZE, WHOLESALE, type Size } from '@/config/business';
 import { percentOf, type Cents } from '@/lib/money';
 import type { CartLine } from '@/lib/schemas/cart';
 import type { Product, ProductColor, ProductImage } from '@/lib/schemas/product';
@@ -80,4 +80,17 @@ export function calculateTotals(
     isWholesale,
     itemsToWholesale: Math.max(0, rules.minQty - wholesalePieces),
   };
+}
+
+/** Unidades de un producto necesarias para llegar por sí solo al descuento al mayor. */
+export function unitsToReachWholesale(
+  product: Pick<Product, 'wholesaleUnits'>,
+  rules: { minQty: number } = WHOLESALE,
+): number {
+  return Math.ceil(rules.minQty / product.wholesaleUnits);
+}
+
+/** Talla que se preselecciona: la de por defecto si el producto la tiene; si no, la primera. */
+export function defaultSizeFor(product: Pick<Product, 'sizes'>): Size {
+  return product.sizes.includes(DEFAULT_SIZE) ? DEFAULT_SIZE : product.sizes[0]!;
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { siteConfig } from '@/config/site';
+import { collectionCampaignImage } from '@/data/gallery';
 import type { SearchParams } from '@/features/catalog/catalog-params';
 import { CatalogView } from '@/features/catalog/catalog-view';
 import { collectionOgImage } from '@/features/seo/og-image';
@@ -55,12 +57,14 @@ export default async function CollectionPage({
         eyebrow={collection.tagline}
         title={collection.name}
         description={collection.description}
+        image={collectionCampaignImage}
+        tagline={siteConfig.slogan}
         crumbs={[
           { name: 'Tienda', path: shopPath },
           { name: collection.name, path: collectionPath(collection.slug) },
         ]}
       />
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-10 section-pb sm:px-6">
         <CatalogView
           products={products}
           collections={collections}

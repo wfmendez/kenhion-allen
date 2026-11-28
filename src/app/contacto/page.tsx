@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { contactPath } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { ContactDetails } from '@/sections/contact-details';
 import { PageHeader } from '@/sections/page-header';
@@ -16,9 +17,9 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Ubicación y contacto"
         title="Hablemos"
-        crumbs={[{ name: 'Contacto', path: '/contacto' }]}
+        crumbs={[{ name: 'Contacto', path: contactPath }]}
       />
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 section-y sm:px-6">
         <ContactDetails />
       </div>
     </>

@@ -1,4 +1,5 @@
 import { ButtonLink } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import type { Service } from '@/data/services';
 
 export function ServicesGrid({ services }: { services: Service[] }) {
@@ -7,7 +8,7 @@ export function ServicesGrid({ services }: { services: Service[] }) {
       {services.map((service, i) => (
         <li
           key={service.id}
-          className="flex flex-col gap-4 rounded-card border border-line bg-surface p-7 transition-colors hover:border-gold/50"
+          className="flex flex-col gap-4 card p-7 transition-colors hover:border-gold/50"
         >
           <span className="text-gold-gradient font-display text-4xl font-extrabold">
             {String(i + 1).padStart(2, '0')}
@@ -21,7 +22,9 @@ export function ServicesGrid({ services }: { services: Service[] }) {
             size="sm"
             className="self-start"
           >
+            {service.cta.external ? <Icon name="whatsapp" size={16} /> : null}
             {service.cta.label}
+            {service.cta.external ? <span className="sr-only"> (abre WhatsApp)</span> : null}
           </ButtonLink>
         </li>
       ))}

@@ -49,11 +49,17 @@ export async function expectNoHorizontalScroll(page: Page) {
   expect(scrollWidth, 'la página no debe tener scroll horizontal').toBeLessThanOrEqual(clientWidth);
 }
 
-/** Auditoría WCAG 2.1 AA con axe. Falla con la lista legible de violaciones. */
-export async function expectNoA11yViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
+/** Etiquetas de axe para WCAG 2.2 AA (incluye target-size, que solo lleva la etiqueta wcag22aa). */
+export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+/**
+ * Auditoría WCAG 2.2 AA con axe. Falla con la lista legible de violaciones.
+ * `include` limita el análisis a una zona (p. ej. 'dialog[open]' para auditar un diálogo abierto).
+ */
+export async function expectNoA11yViolations(page: Page, { include }: { include?: string } = {}) {
+  let builder = new AxeBuilder({ page }).withTags(WCAG_TAGS);
+  if (include) builder = builder.include(include);
+  const results = await builder.analyze();
   const summary = results.violations.map(
     (v) =>
       `${v.id} (${v.impact}): ${v.help} → ${v.nodes

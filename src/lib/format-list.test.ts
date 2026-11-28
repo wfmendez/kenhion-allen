@@ -1,4 +1,4 @@
-import { formatList } from './format-list';
+import { formatList, formatUnits } from './format-list';
 
 describe('formatList', () => {
   it('une con comas y "y" al final', () => {
@@ -9,5 +9,13 @@ describe('formatList', () => {
   it('funciona con uno o ningún elemento', () => {
     expect(formatList(['MRW'])).toBe('MRW');
     expect(formatList([])).toBe('');
+  });
+});
+
+describe('formatUnits', () => {
+  it('usa singular solo para una unidad', () => {
+    expect(formatUnits(1)).toBe('1 ud.');
+    expect(formatUnits(2)).toBe('2 uds.');
+    expect(formatUnits(12)).toBe('12 uds.');
   });
 });

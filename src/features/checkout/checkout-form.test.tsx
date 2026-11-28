@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ToastProvider } from '@/components/ui/toast';
 import { collections } from '@/data/collections';
@@ -43,8 +43,26 @@ describe('CheckoutForm', () => {
     await user.click(screen.getByRole('button', { name: 'Confirmar pedido' }));
 
     expect(await screen.findByText('Escribe tu nombre')).toBeInTheDocument();
+    // Un único aviso para lectores de pantalla en lugar de una alerta por campo, con el foco.
+    const summary = screen.getByRole('alert');
+    expect(summary).toHaveTextContent('Revisa 8 campos marcados.');
+    await vi.waitFor(() => expect(summary).toHaveFocus());
     expect(screen.getByLabelText('Estado')).toHaveAccessibleDescription('Selecciona un estado');
-    expect(screen.getByLabelText('Método de pago')).toHaveAttribute('aria-invalid', 'true');
+    const payment = screen.getByRole('group', { name: 'Método de pago' });
+    expect(payment).toHaveAccessibleDescription(/Selecciona un método de pago/);
+    // Cada radio se marca como no válido (no solo el borde rojo de la tarjeta).
+    for (const radio of within(payment).getAllByRole('radio')) {
+      expect(radio).toHaveAttribute('aria-invalid', 'true');
+    }
+    for (const radio of within(
+      screen.getByRole('group', { name: '¿Cómo lo recibes?' }),
+    ).getAllByRole('radio')) {
+      expect(radio).toHaveAttribute('aria-invalid', 'true');
+    }
+
+    // Cada campo del resumen lleva a su control.
+    await user.click(within(summary).getByRole('button', { name: 'Cédula o RIF' }));
+    expect(screen.getByLabelText('Cédula o RIF')).toHaveFocus();
     expect(push).not.toHaveBeenCalled();
     expect(loadLastOrder()).toBeNull();
   });
@@ -59,8 +77,8 @@ describe('CheckoutForm', () => {
     await user.selectOptions(screen.getByLabelText('Estado'), 'Aragua');
     await user.type(screen.getByLabelText('Ciudad'), 'Maracay');
     await user.type(screen.getByLabelText('Dirección'), 'Calle Páez, casa 10, sector centro');
-    await user.selectOptions(screen.getByLabelText('¿Cómo lo recibes?'), 'Delivery en Maracay');
-    await user.selectOptions(screen.getByLabelText('Método de pago'), 'Binance');
+    await user.click(screen.getByRole('radio', { name: 'Delivery en Maracay' }));
+    await user.click(screen.getByRole('radio', { name: 'Binance' }));
     await user.click(screen.getByRole('button', { name: 'Confirmar pedido' }));
 
     await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/checkout/confirmacion'));

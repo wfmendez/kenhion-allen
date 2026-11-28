@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { services } from '@/data/services';
+import { servicesPath } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { PageHeader } from '@/sections/page-header';
 import { ServicesGrid } from '@/sections/services-grid';
@@ -15,15 +16,17 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Kenhion Allen"
+        eyebrow="Más que una tienda"
         title="Nuestros servicios"
-        description="Más que una tienda: te acompañamos a construir tu estilo."
-        crumbs={[{ name: 'Servicios', path: '/servicios' }]}
+        description="Te acompañamos a construir tu estilo."
+        crumbs={[{ name: 'Servicios', path: servicesPath }]}
       />
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <ServicesGrid services={services} />
+      <div className="flex flex-col gap-[clamp(4rem,7vw,6.5rem)] section-y">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <ServicesGrid services={services} />
+        </div>
+        <WholesaleBanner />
       </div>
-      <WholesaleBanner />
     </>
   );
 }

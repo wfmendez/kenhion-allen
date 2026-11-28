@@ -1,5 +1,11 @@
 import { products } from '@/data/products';
-import { calculateTotals, describeQuantity, resolveCartLines } from './pricing';
+import {
+  calculateTotals,
+  defaultSizeFor,
+  describeQuantity,
+  resolveCartLines,
+  unitsToReachWholesale,
+} from './pricing';
 
 describe('resolveCartLines', () => {
   it('toma precio, color e imagen del catálogo', () => {
@@ -115,5 +121,27 @@ describe('describeQuantity', () => {
     expect(describeQuantity({ itemCount: 1, wholesalePieces: 1 })).toBe('1 artículo');
     expect(describeQuantity({ itemCount: 4, wholesalePieces: 4 })).toBe('4 artículos');
     expect(describeQuantity({ itemCount: 3, wholesalePieces: 6 })).toBe('3 artículos · 6 piezas');
+  });
+});
+
+describe('unitsToReachWholesale', () => {
+  it('divide el mínimo al mayor entre las piezas que suma cada unidad', () => {
+    expect(unitsToReachWholesale({ wholesaleUnits: 1 })).toBe(6);
+    expect(unitsToReachWholesale({ wholesaleUnits: 2 })).toBe(3);
+  });
+
+  it('redondea hacia arriba cuando no divide exacto', () => {
+    expect(unitsToReachWholesale({ wholesaleUnits: 4 })).toBe(2);
+    expect(unitsToReachWholesale({ wholesaleUnits: 2 }, { minQty: 5 })).toBe(3);
+  });
+});
+
+describe('defaultSizeFor', () => {
+  it('preselecciona la talla por defecto si el producto la tiene', () => {
+    expect(defaultSizeFor({ sizes: ['S', 'M', 'L'] })).toBe('M');
+  });
+
+  it('si no, la primera disponible', () => {
+    expect(defaultSizeFor({ sizes: ['L', 'S'] })).toBe('L');
   });
 });
