@@ -1,13 +1,16 @@
 import { Icon } from '@/components/ui/icon';
 import type { FaqItem } from '@/data/faq';
 
-/** Acordeón con <details> nativo: accesible y funciona sin JavaScript. */
+/**
+ * Acordeón con <details> nativo: accesible y funciona sin JavaScript. Con el mismo `name`, abrir
+ * una pregunta cierra la anterior (acordeón exclusivo).
+ */
 export function FaqList({ items }: { items: FaqItem[] }) {
   return (
     <div className="flex flex-col gap-3">
       {items.map((item) => (
-        <details key={item.question} className="group card open:border-gold/40">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-sm font-bold [&::-webkit-details-marker]:hidden">
+        <details key={item.question} name="faq" className="group card open:border-gold/40">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 font-display text-sm font-bold transition-colors group-open:rounded-b-none group-open:bg-surface-raised hover:text-gold [&::-webkit-details-marker]:hidden">
             {item.question}
             <Icon
               name="plus"

@@ -78,6 +78,7 @@ export const contrastPairs: { fg: ColorToken; bg: ColorToken; min: number; use: 
   { fg: 'gold', bg: 'gold-tint', min: 4.5, use: 'Opción seleccionada' },
   { fg: 'fg', bg: 'gold-tint', min: 4.5, use: 'Texto sobre opción seleccionada' },
   { fg: 'on-accent', bg: 'red', min: 4.5, use: 'Badge rojo (texto blanco)' },
+  { fg: 'on-accent', bg: 'red-deep', min: 4.5, use: 'Banner de mayoreo (degradado rojo)' },
   { fg: 'on-accent', bg: 'whatsapp', min: 4.5, use: 'Botón de WhatsApp' },
   { fg: 'success', bg: 'surface', min: 4.5, use: 'Descuento aplicado' },
   { fg: 'red-light', bg: 'ink', min: 4.5, use: 'Mensajes de error' },

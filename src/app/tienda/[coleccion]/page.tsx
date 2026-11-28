@@ -61,7 +61,7 @@ export default async function CollectionPage({
           { name: collection.name, path: collectionPath(collection.slug) },
         ]}
       />
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-10 section-pb sm:px-6">
         <CatalogView
           products={products}
           collections={collections}

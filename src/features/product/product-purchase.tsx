@@ -52,7 +52,8 @@ export function ProductPurchase({
             src={active.src}
             alt={active.alt}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width: 1280px) 640px, (min-width: 1024px) 55vw, 100vw"
             quality={PHOTO_QUALITY}
             className={cn(

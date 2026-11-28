@@ -1,5 +1,6 @@
-import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
+import { PAYMENT_METHODS, WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { siteConfig } from '@/config/site';
+import { formatList } from '@/lib/format-list';
 import { products } from './products';
 import { shippingCarriersText } from './shipping';
 
@@ -25,8 +26,9 @@ export const faq: FaqItem[] = [
   },
   {
     question: '¿Cuáles son los métodos de pago aceptados?',
-    answer:
-      'Aceptamos pagos electrónicos mediante Pago Móvil, transferencias bancarias en Bolívares (Banesco / Mercantil), pagos por Binance y efectivo en USD / divisas para entregas en Maracay.',
+    // Sale de PAYMENT_METHODS: si el cliente cambia los métodos, la FAQ y su JSON-LD lo siguen.
+    // Los bancos concretos se añadirán cuando el cliente los confirme (datos de pago pendientes).
+    answer: `Aceptamos ${formatList(PAYMENT_METHODS)}. Los datos para pagar se confirman por WhatsApp al cerrar tu pedido.`,
   },
   {
     question: '¿Cómo solicito una prenda personalizada o asesoría de moda?',

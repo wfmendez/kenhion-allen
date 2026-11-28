@@ -43,7 +43,7 @@ export function ProductCard({
           src={image.src}
           alt=""
           fill
-          priority={priority}
+          preload={priority}
           sizes={sizes}
           quality={PHOTO_QUALITY}
           className="object-cover mix-blend-multiply transition-transform duration-500 ease-lux motion-safe:group-hover:scale-[1.03]"

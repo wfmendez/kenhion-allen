@@ -52,6 +52,13 @@ const paths = {
     </>
   ),
   download: <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />,
+  card: (
+    <>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20M6 15h4" />
+    </>
+  ),
+  chevronLeft: <path d="m15 6-6 6 6 6" />,
   lock: (
     <>
       <rect x="4" y="11" width="16" height="10" rx="2" />

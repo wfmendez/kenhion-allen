@@ -1,7 +1,7 @@
 import { BrandEmblem } from '@/components/layout/brand-emblem';
 import { ButtonLink } from '@/components/ui/button';
 import { Eyebrow } from '@/components/ui/eyebrow';
-import { shopPath } from '@/lib/routes';
+import { homePath, shopPath } from '@/lib/routes';
 
 export default function NotFound() {
   return (
@@ -13,7 +13,7 @@ export default function NotFound() {
         Puede que el enlace esté roto o que la prenda ya no esté disponible.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
-        <ButtonLink href="/">Ir al inicio</ButtonLink>
+        <ButtonLink href={homePath}>Ir al inicio</ButtonLink>
         <ButtonLink href={shopPath} variant="outline">
           Ver la tienda
         </ButtonLink>

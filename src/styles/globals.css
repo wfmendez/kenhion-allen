@@ -195,6 +195,16 @@
   background-color: var(--color-studio);
 }
 
+/* Ritmo vertical de las secciones de página: cada página cierra con él (el footer no suma margen). */
+@utility section-y {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+}
+
+/* Solo el cierre (páginas con cabecera compacta arriba): el mismo aire antes del footer. */
+@utility section-pb {
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
 /* Título de panel (resúmenes, pasos del checkout): display dorado en mayúsculas. */
 @utility panel-title {
   font-family: var(--font-display);
@@ -223,7 +233,7 @@
   html {
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
-    /* El header es sticky (h-18 = 72px): el foco y los anclajes no deben quedar debajo (WCAG 2.4.11). */
+    /* El header es sticky (h-16/h-18 = 64/72px): el foco y los anclajes no deben quedar debajo (WCAG 2.4.11). */
     scroll-padding-top: 6rem;
     /* Reserva el hueco de la barra: la página no salta al bloquear el scroll con la cesta abierta. */
     scrollbar-gutter: stable;

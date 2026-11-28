@@ -1,4 +1,5 @@
 import { ButtonLink } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import type { Service } from '@/data/services';
 
 export function ServicesGrid({ services }: { services: Service[] }) {
@@ -21,7 +22,9 @@ export function ServicesGrid({ services }: { services: Service[] }) {
             size="sm"
             className="self-start"
           >
+            {service.cta.external ? <Icon name="whatsapp" size={16} /> : null}
             {service.cta.label}
+            {service.cta.external ? <span className="sr-only"> (abre WhatsApp)</span> : null}
           </ButtonLink>
         </li>
       ))}

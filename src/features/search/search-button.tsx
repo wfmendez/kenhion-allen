@@ -5,23 +5,59 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Modal } from '@/components/ui/dialog';
+import { Eyebrow } from '@/components/ui/eyebrow';
 import { Icon } from '@/components/ui/icon';
 import { useCart } from '@/features/cart/cart-context';
 import { buildCatalogQuery } from '@/features/catalog/catalog-params';
 import { filterProducts } from '@/features/catalog/filter-products';
 import { formatUSD } from '@/lib/money';
 import { productPath, shopPath } from '@/lib/routes';
-import { getPrimaryImage } from '@/lib/schemas/product';
+import { getPrimaryImage, type Product } from '@/lib/schemas/product';
 
 const MAX_RESULTS = 6;
 
-/** Búsqueda rápida del header: resultados al escribir y Enter para ver todo en la tienda. */
+/** Fila de resultado: miniatura de estudio, nombre y precio. */
+function ResultList({ items, onSelect }: { items: Product[]; onSelect: () => void }) {
+  return (
+    <ul className="flex flex-col divide-y divide-line">
+      {items.map((p) => (
+        <li key={p.id}>
+          <Link
+            href={productPath(p.slug)}
+            onClick={onSelect}
+            className="flex items-center gap-4 py-3 hover:text-gold"
+          >
+            <span className="relative photo-studio size-14 shrink-0 overflow-hidden rounded-control">
+              <Image
+                src={getPrimaryImage(p).src}
+                alt=""
+                fill
+                sizes="56px"
+                className="object-cover mix-blend-multiply"
+              />
+            </span>
+            <span className="flex-1 font-display text-sm font-bold">{p.name}</span>
+            <span className="text-sm text-gold">{formatUSD(p.priceCents)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Búsqueda rápida del header: anclada arriba en móvil (el teclado no tapa los resultados), con
+ * las prendas del catálogo a la vista antes de escribir, resultados al escribir y Enter para ver
+ * todo en la tienda.
+ */
 export function SearchButton() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const { products } = useCart();
+  const { products, collections } = useCart();
   const router = useRouter();
-  const results = query.trim() ? filterProducts(products, { query }).slice(0, MAX_RESULTS) : [];
+  const hasQuery = query.trim() !== '';
+  const results = hasQuery ? filterProducts(products, { query }).slice(0, MAX_RESULTS) : [];
+  const collectionName = collections.length === 1 ? collections[0]!.name : '';
 
   const close = () => {
     setOpen(false);
@@ -37,7 +73,7 @@ export function SearchButton() {
       >
         <Icon name="search" label="Buscar prendas" />
       </button>
-      <Modal open={open} onClose={close} title="Buscar prendas" hideTitle>
+      <Modal open={open} onClose={close} title="Buscar prendas" hideTitle placement="top">
         <form
           role="search"
           onSubmit={(e) => {
@@ -64,34 +100,15 @@ export function SearchButton() {
           </label>
         </form>
         <div className="mt-5" aria-live="polite">
-          {!query.trim() ? (
-            <p className="text-sm text-fg-subtle">Escribe el nombre de una prenda o colección.</p>
+          {!hasQuery ? (
+            <div className="flex flex-col gap-2">
+              <Eyebrow as="div">{`Prendas ${collectionName}`.trim()}</Eyebrow>
+              <ResultList items={products.slice(0, MAX_RESULTS)} onSelect={close} />
+            </div>
           ) : results.length === 0 ? (
             <p className="text-sm text-fg-muted">Sin resultados para “{query}”.</p>
           ) : (
-            <ul className="flex flex-col divide-y divide-line">
-              {results.map((p) => (
-                <li key={p.id}>
-                  <Link
-                    href={productPath(p.slug)}
-                    onClick={close}
-                    className="flex items-center gap-4 py-3 hover:text-gold"
-                  >
-                    <span className="relative photo-studio size-14 shrink-0 overflow-hidden rounded-control">
-                      <Image
-                        src={getPrimaryImage(p).src}
-                        alt=""
-                        fill
-                        sizes="56px"
-                        className="object-cover mix-blend-multiply"
-                      />
-                    </span>
-                    <span className="flex-1 font-display text-sm font-bold">{p.name}</span>
-                    <span className="text-sm text-gold">{formatUSD(p.priceCents)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <ResultList items={results} onSelect={close} />
           )}
         </div>
       </Modal>

@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { Eyebrow } from '@/components/ui/eyebrow';
 import { cn } from '@/lib/cn';
 import { PHOTO_QUALITY } from '@/lib/images';
+import { homePath } from '@/lib/routes';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 
 export interface Crumb {
@@ -87,7 +88,7 @@ export function PageHeader({
   /** Contenido bajo el título (p. ej. el indicador de pasos de la compra). */
   children?: ReactNode;
 }) {
-  const trail = [{ name: 'Inicio', path: '/' }, ...crumbs];
+  const trail = [{ name: 'Inicio', path: homePath }, ...crumbs];
   return (
     <div
       className={cn(

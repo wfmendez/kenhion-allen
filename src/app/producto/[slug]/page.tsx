@@ -18,7 +18,7 @@ import {
   getProductsByCollection,
 } from '@/lib/repositories/product-repository';
 import { formatList } from '@/lib/format-list';
-import { collectionPath, productPath, shopPath } from '@/lib/routes';
+import { collectionPath, homePath, productPath, shopPath } from '@/lib/routes';
 import { getPrimaryImage } from '@/lib/schemas/product';
 import { productJsonLd } from '@/lib/structured-data';
 import { Breadcrumbs } from '@/sections/page-header';
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
         <Breadcrumbs
           trail={[
-            { name: 'Inicio', path: '/' },
+            { name: 'Inicio', path: homePath },
             { name: 'Tienda', path: shopPath },
             ...(collection
               ? [{ name: collection.name, path: collectionPath(collection.slug) }]
@@ -114,7 +114,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       />
 
       {related.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 section-pb sm:px-6">
           <SectionHeading
             eyebrow={collection?.name}
             title="También te puede gustar"

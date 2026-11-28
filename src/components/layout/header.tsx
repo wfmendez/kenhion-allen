@@ -3,11 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
+import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { mainNav, isActivePath } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
+import { ButtonLink } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/dialog';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/cn';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { Logo } from './logo';
 
 /**
@@ -21,7 +24,7 @@ export function Header({ actions }: { actions?: ReactNode }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-6 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-18 sm:gap-6 sm:px-6">
         <Logo />
 
         <nav aria-label="Principal" className="ml-auto hidden xl:block">
@@ -62,8 +65,31 @@ export function Header({ actions }: { actions?: ReactNode }) {
         </div>
       </div>
 
-      <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} title="Menú">
-        <nav aria-label="Móvil">
+      <Drawer
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title="Menú"
+        footer={
+          <div className="flex flex-col gap-4">
+            <p className="font-script text-3xl">
+              <span className="text-gold-gradient">{siteConfig.slogan}</span>
+            </p>
+            <ButtonLink
+              href={buildWhatsAppUrl(`Hola ${siteConfig.name}, quisiera realizar una consulta.`)}
+              external
+              variant="whatsapp"
+              size="lg"
+              fullWidth
+            >
+              <Icon name="whatsapp" size={18} /> Escribir por WhatsApp
+            </ButtonLink>
+            <p className="text-xs text-fg-subtle">
+              {WHOLESALE_PERCENT}% de descuento al mayor desde {WHOLESALE.minQty} piezas.
+            </p>
+          </div>
+        }
+      >
+        <nav aria-label="Móvil" className="flex h-full flex-col">
           <ul className="flex flex-col">
             {mainNav.map((item) => {
               const active = isActivePath(pathname, item.href);
@@ -74,21 +100,22 @@ export function Header({ actions }: { actions?: ReactNode }) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'flex items-center justify-between py-4 font-display text-sm font-bold tracking-label uppercase',
-                      active ? 'text-gold' : 'text-fg',
+                      'flex min-h-12 items-center justify-between py-2 font-display text-base font-bold tracking-label uppercase transition-colors',
+                      active ? 'text-gold' : 'text-fg hover:text-gold',
                     )}
                   >
                     {item.label}
-                    <Icon name="chevronRight" size={16} className="text-fg-subtle" />
+                    <Icon
+                      name="chevronRight"
+                      size={16}
+                      className={active ? 'text-gold' : 'text-fg-subtle'}
+                    />
                   </Link>
                 </li>
               );
             })}
           </ul>
         </nav>
-        <p className="mt-8 font-script text-3xl">
-          <span className="text-gold-gradient">{siteConfig.slogan}</span>
-        </p>
       </Drawer>
     </header>
   );
