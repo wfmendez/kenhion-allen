@@ -19,6 +19,7 @@ export const colors = {
   'gold-light': '#ecd27a',
   'gold-deep': '#a8871f',
   'gold-tint': '#2b271a',
+  studio: '#ecebe8',
   red: '#c74646',
   'red-deep': '#a83838',
   'red-light': '#e27a7a',
@@ -44,6 +45,7 @@ export const colorDescriptions: Record<ColorToken, string> = {
   'gold-deep': 'Sombra del degradado dorado',
   'gold-tint':
     'Fondo de opción seleccionada (talla, filtros): el dorado sólido es solo para la acción',
+  studio: 'Fondo de estudio de las fotos de producto (marfil apagado); no es texto',
   red: 'Rojo de marca: badges, ofertas y descuento al mayor',
   'red-deep': 'Hover del rojo',
   'red-light': 'Rojo para texto pequeño sobre negro (errores): el #C74646 no llega a AA',
@@ -63,6 +65,7 @@ export const contrastPairs: { fg: ColorToken; bg: ColorToken; min: number; use: 
   { fg: 'fg-subtle', bg: 'ink', min: 4.5, use: 'Placeholders en campos (fondo negro)' },
   { fg: 'gold', bg: 'ink', min: 4.5, use: 'Precios y enlaces dorados' },
   { fg: 'gold', bg: 'surface', min: 4.5, use: 'Dorado en tarjetas' },
+  { fg: 'gold-light', bg: 'ink', min: 4.5, use: 'Insignia dorada sobre las fotos' },
   { fg: 'ink', bg: 'gold', min: 4.5, use: 'Botón principal (texto negro sobre dorado)' },
   { fg: 'gold', bg: 'gold-tint', min: 4.5, use: 'Opción seleccionada' },
   { fg: 'fg', bg: 'gold-tint', min: 4.5, use: 'Texto sobre opción seleccionada' },

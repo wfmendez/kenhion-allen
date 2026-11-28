@@ -5,7 +5,7 @@ import { Eyebrow } from '@/components/ui/eyebrow';
 import { Icon } from '@/components/ui/icon';
 import { Price } from '@/components/ui/price';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
+import { PAYMENT_METHODS, WHOLESALE, WHOLESALE_PERCENT } from '@/config/business';
 import { shippingSummary } from '@/data/shipping';
 import { ProductGrid } from '@/features/product/product-card';
 import { ProductPurchase } from '@/features/product/product-purchase';
@@ -17,10 +17,11 @@ import {
   getProducts,
   getProductsByCollection,
 } from '@/lib/repositories/product-repository';
+import { formatList } from '@/lib/format-list';
 import { collectionPath, productPath, shopPath } from '@/lib/routes';
 import { getPrimaryImage } from '@/lib/schemas/product';
 import { productJsonLd } from '@/lib/structured-data';
-import { PageHeader } from '@/sections/page-header';
+import { Breadcrumbs } from '@/sections/page-header';
 
 type Params = Promise<{ slug: string }>;
 
@@ -56,22 +57,31 @@ export default async function ProductPage({ params }: { params: Params }) {
   return (
     <>
       <JsonLd data={productJsonLd(product, collection)} />
-      <PageHeader
-        title={product.name}
-        crumbs={[
-          { name: 'Tienda', path: shopPath },
-          ...(collection ? [{ name: collection.name, path: collectionPath(collection.slug) }] : []),
-          { name: product.name, path: productPath(product.slug) },
-        ]}
-      />
+      {/* Sin banda de cabecera: el nombre va junto al precio y la foto sube al primer pantallazo. */}
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
+        <Breadcrumbs
+          trail={[
+            { name: 'Inicio', path: '/' },
+            { name: 'Tienda', path: shopPath },
+            ...(collection
+              ? [{ name: collection.name, path: collectionPath(collection.slug) }]
+              : []),
+            { name: product.name, path: productPath(product.slug) },
+          ]}
+        />
+      </div>
 
       <ProductPurchase
         product={product}
+        collection={collection}
         info={
           <div className="flex flex-col gap-3">
             <Eyebrow rule="none">
               {collection?.name} · {product.gender}
             </Eyebrow>
+            <h1 className="font-display text-[1.6rem] leading-[1.05] font-extrabold tracking-display uppercase lg:text-4xl">
+              {product.name}
+            </h1>
             <Price
               cents={product.priceCents}
               compareAtCents={product.compareAtPriceCents}
@@ -94,6 +104,10 @@ export default async function ProductPage({ params }: { params: Params }) {
             <li className="flex gap-3">
               <Icon name="truck" size={18} className="shrink-0 text-gold" />
               {shippingSummary}
+            </li>
+            <li className="flex gap-3">
+              <Icon name="check" size={18} className="shrink-0 text-gold" />
+              Pagos: {formatList(PAYMENT_METHODS)}
             </li>
           </ul>
         }

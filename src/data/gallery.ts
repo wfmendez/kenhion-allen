@@ -26,5 +26,8 @@ export const gallery: GalleryImage[] = [
 
 export const heroImage: GalleryImage = gallery[2]!;
 
+/** Foto de campaña de la cabecera de la colección KA ELITE (accion-08). */
+export const collectionCampaignImage: GalleryImage = gallery[7]!;
+
 /** Selección corta para la franja del inicio. */
 export const homeGallery: GalleryImage[] = [gallery[0]!, gallery[1]!, gallery[4]!, gallery[3]!];

@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 export type BadgeTone = 'gold' | 'red' | 'neutral' | 'success';
 
 const tones: Record<BadgeTone, string> = {
-  gold: 'border border-gold/60 bg-ink/80 text-gold',
+  gold: 'bg-ink text-gold-light ring-1 ring-gold/40 ring-inset',
   red: 'bg-red text-on-accent',
   neutral: 'border border-line bg-surface-raised text-fg-muted',
   success: 'border border-success/40 bg-success/10 text-success',

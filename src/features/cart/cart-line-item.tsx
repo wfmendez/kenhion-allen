@@ -27,11 +27,17 @@ export function CartLineItem({
       <Link
         href={productPath(product.slug)}
         onClick={onNavigate}
-        className="relative size-24 shrink-0 overflow-hidden rounded-control bg-surface"
+        className="relative photo-studio size-24 shrink-0 overflow-hidden rounded-control"
         tabIndex={-1}
         aria-hidden
       >
-        <Image src={line.image.src} alt="" fill sizes="96px" className="object-cover" />
+        <Image
+          src={line.image.src}
+          alt=""
+          fill
+          sizes="96px"
+          className="object-cover mix-blend-multiply"
+        />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-2">

@@ -40,9 +40,11 @@ export function QuickAdd({
         compact
         label={`Talla de ${product.name}`}
       />
+      {/* Outline: el dorado sólido queda para el CTA de la ficha (uno por pantalla, no uno por tarjeta). */}
       <Button
         fullWidth
         size="sm"
+        variant="outline"
         onClick={() => addItem(product, color, size)}
         // El nombre accesible empieza con el texto visible (WCAG 2.5.3) y suma el contexto.
         aria-label={`Añadir a la cesta: ${product.name}, color ${colorName}, talla ${size}`}

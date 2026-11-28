@@ -21,7 +21,7 @@ export function ColorSelector({
   const name = useId();
   const selected = colors.find((c) => c.slug === value);
   return (
-    <fieldset className="flex flex-wrap items-center gap-2">
+    <fieldset className={cn('flex flex-wrap items-center', compact ? 'gap-1' : 'gap-2')}>
       <legend className={cn('mb-2 text-xs font-medium text-fg-muted', compact && 'sr-only')}>
         {label}
         {selected ? <span className="text-fg">: {selected.name}</span> : null}
@@ -34,7 +34,7 @@ export function ColorSelector({
             title={color.name}
             className={cn(
               'grid cursor-pointer place-items-center rounded-full border-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold',
-              compact ? 'size-7' : 'size-10',
+              compact ? 'size-9' : 'size-10',
               checked ? 'border-gold' : 'border-transparent hover:border-gold/50',
             )}
           >
@@ -51,7 +51,7 @@ export function ColorSelector({
               aria-hidden
               className={cn(
                 'rounded-full border border-fg-subtle/70',
-                compact ? 'size-4.5' : 'size-7',
+                compact ? 'size-5' : 'size-7',
               )}
               style={{ backgroundColor: color.hex }}
             />

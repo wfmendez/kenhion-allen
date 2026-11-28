@@ -12,21 +12,30 @@ export function SizeSelector({
   onChange,
   compact = false,
   label = 'Talla',
+  labelledBy,
 }: {
   sizes: readonly Size[];
   value: Size;
   onChange: (size: Size) => void;
   compact?: boolean;
   label?: string;
+  /**
+   * id de una etiqueta visible fuera del grupo (p. ej. una cabecera con la guía de tallas al
+   * lado). Sustituye a la <legend> como nombre del grupo.
+   */
+  labelledBy?: string;
 }) {
   const name = useId();
   return (
     <fieldset
+      aria-labelledby={labelledBy}
       className={cn(compact ? 'grid grid-cols-3 gap-1.5' : 'flex flex-wrap items-center gap-2')}
     >
-      <legend className={cn('mb-2 text-xs font-medium text-fg-muted', compact && 'sr-only')}>
-        {label}
-      </legend>
+      {labelledBy ? null : (
+        <legend className={cn('mb-2 text-xs font-medium text-fg-muted', compact && 'sr-only')}>
+          {label}
+        </legend>
+      )}
       {sizes.map((size) => (
         <label
           key={size}

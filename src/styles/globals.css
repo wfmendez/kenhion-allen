@@ -17,6 +17,7 @@
   --color-gold-light: #ecd27a;
   --color-gold-deep: #a8871f;
   --color-gold-tint: #2b271a;
+  --color-studio: #ecebe8;
   --color-red: #c74646;
   --color-red-deep: #a83838;
   --color-red-light: #e27a7a;
@@ -182,6 +183,16 @@
  */
 @utility on-red {
   --focus-color: var(--color-on-accent);
+}
+
+/*
+ * Fondo de estudio de las fotos de producto. Con `mix-blend-multiply` en la <Image>, el blanco
+ * puro de la foto toma este marfil apagado y deja de ser lo más brillante de la página.
+ * `isolation` limita la mezcla al contenedor (no se mezcla con lo que haya detrás).
+ */
+@utility photo-studio {
+  isolation: isolate;
+  background-color: var(--color-studio);
 }
 
 /* Título de panel (resúmenes, pasos del checkout): display dorado en mayúsculas. */

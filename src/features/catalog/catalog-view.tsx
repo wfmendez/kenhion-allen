@@ -46,7 +46,7 @@ export function CatalogView({
   ];
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       {showCollectionTabs ? (
         <nav aria-label="Colecciones" className="-mx-4 overflow-x-auto px-4">
           <ul className="flex min-w-max gap-2">
@@ -80,72 +80,84 @@ export function CatalogView({
         </nav>
       ) : null}
 
-      <div className="flex flex-col gap-4 card p-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Formulario GET: funciona sin JavaScript y deja la búsqueda en la URL. */}
-        <form action={basePath} method="get" role="search" className="flex flex-1 gap-2">
-          {filters.gender !== 'all' ? (
-            <input type="hidden" name="genero" value={filters.gender.toLowerCase()} />
-          ) : null}
-          {filters.sort !== 'featured' ? (
-            <input type="hidden" name="orden" value={sortToParam(filters.sort)} />
-          ) : null}
-          <label className="relative flex-1">
-            <span className="sr-only">Buscar prendas</span>
-            <Icon
-              name="search"
-              size={18}
-              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
-            />
-            <input
-              type="search"
-              name="q"
-              defaultValue={filters.query}
-              placeholder="Buscar: short, franela, conjunto…"
-              className="w-full rounded-full border border-line-strong bg-ink py-2.5 pr-4 pl-11 text-sm transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none"
-            />
-          </label>
-        </form>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-fg-subtle">Género:</span>
-          {genderOptions.map((opt) => {
-            const active = filters.gender === opt.value;
-            return (
-              <Link
-                key={opt.value}
-                href={`${basePath}${buildCatalogQuery({ ...filters, gender: opt.value })}`}
-                aria-current={active ? 'true' : undefined}
-                className={choiceClasses({
-                  selected: active,
-                  className:
-                    'inline-flex min-h-10 items-center rounded-full px-4 text-xs font-medium',
-                })}
-              >
-                {opt.label}
-              </Link>
-            );
-          })}
+      {/* Barra ligera: filetes arriba y abajo en lugar de caja (para 3 prendas, la caja pesaba más que el catálogo). */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-line py-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-xs text-fg-subtle" aria-live="polite">
+            {results.length} {results.length === 1 ? 'prenda' : 'prendas'}
+            {filters.query ? (
+              <>
+                {' '}
+                para <strong className="text-fg">“{filters.query}”</strong>
+              </>
+            ) : null}
+          </p>
+          <div
+            role="group"
+            aria-label="Género"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+          >
+            {genderOptions.map((opt) => {
+              const active = filters.gender === opt.value;
+              return (
+                <Link
+                  key={opt.value}
+                  href={`${basePath}${buildCatalogQuery({ ...filters, gender: opt.value })}`}
+                  aria-current={active ? 'true' : undefined}
+                  className={choiceClasses({
+                    selected: active,
+                    className:
+                      'inline-flex min-h-10 shrink-0 items-center rounded-full px-4 text-xs font-medium',
+                  })}
+                >
+                  {opt.label}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 sm:w-auto">
           <SortSelect
             basePath={basePath}
             filters={filters}
             options={Object.entries(sortLabels) as [SortOption, string][]}
           />
-          <SizeGuideButton />
+          {/* Formulario GET: funciona sin JavaScript y deja la búsqueda en la URL. */}
+          <form action={basePath} method="get" role="search" className="w-full sm:w-64 lg:w-72">
+            {filters.gender !== 'all' ? (
+              <input type="hidden" name="genero" value={filters.gender.toLowerCase()} />
+            ) : null}
+            {filters.sort !== 'featured' ? (
+              <input type="hidden" name="orden" value={sortToParam(filters.sort)} />
+            ) : null}
+            <label className="relative block">
+              <span className="sr-only">Buscar prendas</span>
+              <Icon
+                name="search"
+                size={16}
+                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-fg-subtle"
+              />
+              {/*
+                La página se reutiliza entre /tienda?q=a y /tienda?q=b (Next no incluye la búsqueda en
+                la key del segmento): la key recrea el campo para que muestre la consulta actual.
+              */}
+              <input
+                key={filters.query}
+                type="search"
+                name="q"
+                defaultValue={filters.query}
+                placeholder="Buscar: short, franela, conjunto…"
+                className="w-full rounded-full border border-line-strong bg-ink py-2 pr-4 pl-10 text-sm transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-fg-subtle focus:border-gold focus:shadow-focus focus:outline-none"
+              />
+            </label>
+          </form>
+          {/* En móvil la guía está en la ficha, junto a la talla: aquí solo ocuparía una fila más. */}
+          <div className="hidden sm:block">
+            <SizeGuideButton />
+          </div>
         </div>
       </div>
-
-      <p className="text-sm text-fg-muted" aria-live="polite">
-        {results.length} {results.length === 1 ? 'prenda' : 'prendas'}
-        {filters.query ? (
-          <>
-            {' '}
-            para <strong className="text-fg">“{filters.query}”</strong>
-          </>
-        ) : null}
-      </p>
 
       <h2 className="sr-only">Prendas</h2>
       {results.length > 0 ? (

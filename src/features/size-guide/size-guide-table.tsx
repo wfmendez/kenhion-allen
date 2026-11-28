@@ -1,26 +1,40 @@
 import { sizeGuide } from '@/data/size-guide';
 
+/** En móvil caben las 5 columnas sin scroll: "cm" ya va en el título y la etiqueta se oculta. */
+const cell = 'px-2 py-3 whitespace-nowrap sm:px-4';
+/** Las cabeceras sí pueden partirse en dos líneas ("Pecho / busto"). */
+const head = 'px-2 py-3 align-bottom sm:px-4';
+
+function Cm({ value }: { value: number | string }) {
+  return (
+    <>
+      {value}
+      <span className="hidden sm:inline"> cm</span>
+    </>
+  );
+}
+
 export function SizeGuideTable() {
   return (
     <div className="flex flex-col gap-5">
       <div className="overflow-x-auto rounded-card border border-line">
-        <table className="w-full min-w-[520px] text-left text-sm">
+        <table className="w-full text-left text-sm sm:min-w-[520px]">
           <caption className="sr-only">Medidas por talla en centímetros</caption>
-          <thead className="bg-surface font-display text-2xs tracking-label text-gold uppercase">
+          <thead className="bg-surface font-display text-2xs tracking-wider text-gold uppercase sm:tracking-label">
             <tr>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className={head}>
                 Talla
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className={head}>
                 Pecho / busto
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className={head}>
                 Cintura
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className={head}>
                 Cadera
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className={head}>
                 Largo
               </th>
             </tr>
@@ -28,14 +42,25 @@ export function SizeGuideTable() {
           <tbody>
             {sizeGuide.map((row) => (
               <tr key={row.size} className="border-t border-line text-fg-muted">
-                <th scope="row" className="px-4 py-3 font-display font-bold text-fg">
-                  {row.size}{' '}
-                  <span className="font-sans font-normal text-fg-subtle">({row.label})</span>
+                <th scope="row" className={`${cell} font-display font-bold text-fg`}>
+                  {row.size}
+                  <span className="hidden font-sans font-normal text-fg-subtle sm:inline">
+                    {' '}
+                    ({row.label})
+                  </span>
                 </th>
-                <td className="px-4 py-3">{row.chestCm} cm</td>
-                <td className="px-4 py-3">{row.waistCm} cm</td>
-                <td className="px-4 py-3">{row.hipCm} cm</td>
-                <td className="px-4 py-3">{row.lengthCm} cm</td>
+                <td className={cell}>
+                  <Cm value={row.chestCm} />
+                </td>
+                <td className={cell}>
+                  <Cm value={row.waistCm} />
+                </td>
+                <td className={cell}>
+                  <Cm value={row.hipCm} />
+                </td>
+                <td className={cell}>
+                  <Cm value={row.lengthCm} />
+                </td>
               </tr>
             ))}
           </tbody>

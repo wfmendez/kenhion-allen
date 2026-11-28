@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { collections } from '@/data/collections';
-import { gallery, heroImage } from '@/data/gallery';
+import { collectionCampaignImage, gallery, heroImage } from '@/data/gallery';
 import { products } from '@/data/products';
 import { formatUSD, percentOf } from './money';
 import { generateOrderNumber } from './order-number';
@@ -53,10 +53,12 @@ describe('datos del catálogo', () => {
       ]),
       ...gallery.map((i) => i.src),
       heroImage.src,
+      collectionCampaignImage.src,
     ];
     const missing = sources.filter((src) => !existsSync(join(process.cwd(), 'public', src)));
     expect(missing).toEqual([]);
     expect(sources.some((src) => /^https?:/.test(src))).toBe(false);
+    expect(collectionCampaignImage.src).toMatch(/accion-08\.jpg$/);
   });
 
   it('getPrimaryImage usa el color pedido o el primero', () => {
