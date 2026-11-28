@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { BrandEmblem } from '@/components/layout/brand-emblem';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -18,7 +18,7 @@ import type { Order } from '@/lib/schemas/order';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildOrderWhatsAppMessage } from './build-whatsapp-message';
 import { quantitiesAfterOrder } from './order-items';
-import { getLastOrderSnapshot } from './order-storage';
+import { getLastOrderSnapshot, markOrderDeducted, wasOrderDeducted } from './order-storage';
 
 const noopSubscribe = () => () => {};
 const serverSnapshot = () => undefined;
@@ -85,6 +85,8 @@ function ConfirmedOrder({ order }: { order: Order }) {
   const [downloading, setDownloading] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [sent, setSent] = useState(false);
+  // Marca en memoria por si no hay sessionStorage (ver wasOrderDeducted).
+  const deducted = useRef(false);
 
   const handleDownload = async () => {
     setDownloading(true);
@@ -105,8 +107,13 @@ function ConfirmedOrder({ order }: { order: Order }) {
       'noopener,noreferrer',
     );
     // El pedido ya salió: se quitan de la cesta solo sus prendas (si el cliente añadió otras
-    // después de confirmar, se conservan). El comprobante sigue disponible en esta página.
-    for (const { lineId, qty } of quantitiesAfterOrder(lines, order.items)) setQty(lineId, qty);
+    // después de confirmar, se conservan). Solo la primera vez: reenviar el pedido no vuelve a
+    // restar. El comprobante sigue disponible en esta página.
+    if (!deducted.current && !wasOrderDeducted(order.number)) {
+      for (const { lineId, qty } of quantitiesAfterOrder(lines, order.items)) setQty(lineId, qty);
+      markOrderDeducted(order.number);
+    }
+    deducted.current = true;
     setSent(true);
   };
 

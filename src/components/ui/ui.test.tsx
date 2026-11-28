@@ -78,7 +78,7 @@ describe('Input', () => {
   it('mantiene la ayuda junto al error y no anuncia el error como alerta', () => {
     render(<Input label="Cédula" hint="Aparece en tu comprobante" error="Escribe tu cédula" />);
     expect(screen.getByLabelText('Cédula')).toHaveAccessibleDescription(
-      'Aparece en tu comprobante Escribe tu cédula',
+      'Escribe tu cédula Aparece en tu comprobante',
     );
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });

@@ -51,27 +51,29 @@ interface FieldShellProps {
 /**
  * Envoltura accesible: asocia label, ayuda y error con el control. El error no es `role="alert"`:
  * queda enlazado con aria-describedby y aria-invalid, y el formulario lo anuncia en un resumen.
+ * El error va justo bajo el control y antes de la ayuda: en dos campos vecinos (uno con ayuda y
+ * otro sin ella) los mensajes rojos quedan a la misma altura.
  */
 export function Field({ label, hint, error, children, className }: FieldShellProps) {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       <label htmlFor={id} className="text-sm font-medium text-fg">
         {label}
       </label>
       {children({ id, describedBy })}
-      {hint ? (
-        <p id={hintId} className="text-xs text-fg-subtle">
-          {hint}
-        </p>
-      ) : null}
       {error ? (
         <p id={errorId} className="flex items-center gap-1.5 text-xs font-medium text-red-light">
           <Icon name="alert" size={14} className="shrink-0" />
           {error}
+        </p>
+      ) : null}
+      {hint ? (
+        <p id={hintId} className="text-xs text-fg-subtle">
+          {hint}
         </p>
       ) : null}
     </div>
@@ -188,20 +190,20 @@ export function RadioCardGroup({
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
   return (
     <fieldset aria-describedby={describedBy} className={cn('flex flex-col gap-3', className)}>
       <legend className="mb-1.5 text-sm font-medium text-fg">{legend}</legend>
       {children}
-      {hint ? (
-        <p id={hintId} className="text-xs text-fg-subtle">
-          {hint}
-        </p>
-      ) : null}
       {error ? (
         <p id={errorId} className="flex items-center gap-1.5 text-xs font-medium text-red-light">
           <Icon name="alert" size={14} className="shrink-0" />
           {error}
+        </p>
+      ) : null}
+      {hint ? (
+        <p id={hintId} className="text-xs text-fg-subtle">
+          {hint}
         </p>
       ) : null}
     </fieldset>
@@ -248,7 +250,14 @@ export function RadioCard({
         className,
       )}
     >
-      <input type="radio" className="peer sr-only" {...props} />
+      {/*
+        aria-invalid también en cada radio, como en Input/Select: al llegar con el foco (p. ej. desde
+        el resumen de errores) el lector anuncia que el campo no es válido. ARIA 1.2 solo lo lista
+        en radiogroup, pero el grupo de envío anida subgrupos y no puede ser un radiogroup; los
+        lectores (NVDA, JAWS, VoiceOver) sí lo anuncian en el radio y axe lo admite.
+      */}
+      {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- ver el comentario de arriba */}
+      <input type="radio" aria-invalid={invalid || undefined} className="peer sr-only" {...props} />
       <span
         aria-hidden
         className="grid size-4 shrink-0 place-items-center rounded-full border border-line-strong group-has-checked:border-gold"

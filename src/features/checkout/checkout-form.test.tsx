@@ -48,9 +48,17 @@ describe('CheckoutForm', () => {
     expect(summary).toHaveTextContent('Revisa 8 campos marcados.');
     await vi.waitFor(() => expect(summary).toHaveFocus());
     expect(screen.getByLabelText('Estado')).toHaveAccessibleDescription('Selecciona un estado');
-    expect(screen.getByRole('group', { name: 'Método de pago' })).toHaveAccessibleDescription(
-      /Selecciona un método de pago/,
-    );
+    const payment = screen.getByRole('group', { name: 'Método de pago' });
+    expect(payment).toHaveAccessibleDescription(/Selecciona un método de pago/);
+    // Cada radio se marca como no válido (no solo el borde rojo de la tarjeta).
+    for (const radio of within(payment).getAllByRole('radio')) {
+      expect(radio).toHaveAttribute('aria-invalid', 'true');
+    }
+    for (const radio of within(
+      screen.getByRole('group', { name: '¿Cómo lo recibes?' }),
+    ).getAllByRole('radio')) {
+      expect(radio).toHaveAttribute('aria-invalid', 'true');
+    }
 
     // Cada campo del resumen lleva a su control.
     await user.click(within(summary).getByRole('button', { name: 'Cédula o RIF' }));

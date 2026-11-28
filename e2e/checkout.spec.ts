@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import {
+  CART_KEY,
   captureWindowOpen,
   expectNoA11yViolations,
   openedUrls,
@@ -63,8 +64,11 @@ test.describe('checkout con comprobante PDF', () => {
     await page.getByLabel('Estado').selectOption('Mérida');
     await page.getByLabel('Ciudad').fill('Mérida');
     await page.getByLabel('Dirección').fill('Av. Las Américas, residencias Añil, apto 4-B');
-    await page.getByRole('radio', { name: 'T-envíos' }).check({ force: true });
-    await page.getByRole('radio', { name: 'Binance' }).check({ force: true });
+    // Se pulsa la tarjeta visible, como un usuario: si quedara tapada, el clic fallaría.
+    await page.locator('label', { hasText: 'T-envíos' }).click();
+    await expect(page.getByRole('radio', { name: 'T-envíos' })).toBeChecked();
+    await page.locator('label', { hasText: 'Binance' }).click();
+    await expect(page.getByRole('radio', { name: 'Binance' })).toBeChecked();
     await page.getByRole('button', { name: 'Confirmar pedido' }).click();
 
     await expect(page).toHaveURL(/\/checkout\/confirmacion$/);
@@ -86,6 +90,15 @@ test.describe('checkout con comprobante PDF', () => {
     const pdf = await readFile((await download.path())!);
     expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
 
+    // Antes de enviarlo, el cliente añade 2 conjuntos más a la cesta (4 del pedido + 2 nuevos).
+    await page.evaluate((key) => {
+      const cart = JSON.parse(localStorage.getItem(key)!);
+      cart.lines[0].qty = 6;
+      localStorage.setItem(key, JSON.stringify(cart));
+    }, CART_KEY);
+    await page.reload();
+    await expect(page.getByText(number)).toBeVisible();
+
     // WhatsApp
     await page.getByRole('button', { name: 'Enviar por WhatsApp' }).click();
     const [url] = await openedUrls(page);
@@ -99,8 +112,20 @@ test.describe('checkout con comprobante PDF', () => {
     expect(message).toContain('*TOTAL A PAGAR: $193.31 USD*');
     await expect(page.getByRole('status').filter({ hasText: 'Abrimos WhatsApp' })).toBeVisible();
 
-    // La cesta se vacía y no quedan datos personales en localStorage.
-    expect(await readCart(page)).toEqual([]);
+    // Se quitan solo las prendas del pedido, una vez aunque se reenvíe: quedan los 2 añadidos.
+    await page.getByRole('button', { name: 'Enviar por WhatsApp' }).click();
+    await expect.poll(async () => (await openedUrls(page)).length).toBe(2);
+    await expect
+      .poll(() => readCart(page))
+      .toEqual([expect.objectContaining({ productId: 13, color: 'verde', size: 'M', qty: 2 })]);
+
+    // Tras recargar no se vuelve a restar, y no quedan datos personales en localStorage.
+    await page.reload();
+    await page.getByRole('button', { name: 'Enviar por WhatsApp' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Abrimos WhatsApp' })).toBeVisible();
+    await expect
+      .poll(() => readCart(page))
+      .toEqual([expect.objectContaining({ productId: 13, color: 'verde', size: 'M', qty: 2 })]);
     const local = await page.evaluate(() => JSON.stringify({ ...localStorage }));
     expect(local).not.toContain('Núñez');
 

@@ -6,6 +6,8 @@ import { orderSchema, type Order } from '@/lib/schemas/order';
  * y el navegador lo borra al cerrarla. Nunca va a localStorage ni sale del navegador.
  */
 const KEY = 'ka_last_order';
+/** Número del pedido cuyas prendas ya se quitaron de la cesta (no contiene datos personales). */
+const DEDUCTED_KEY = 'ka_order_deducted';
 
 export function saveLastOrder(order: Order): void {
   try {
@@ -52,5 +54,26 @@ export function clearLastOrder(): void {
     window.sessionStorage.removeItem(KEY);
   } catch {
     // ignorado
+  }
+}
+
+/**
+ * Las prendas de un pedido se quitan de la cesta una sola vez, aunque se pulse otra vez
+ * «Enviar por WhatsApp» o se recargue la confirmación. Sin sessionStorage, la página lo
+ * recuerda en memoria mientras siga abierta.
+ */
+export function wasOrderDeducted(orderNumber: string): boolean {
+  try {
+    return window.sessionStorage.getItem(DEDUCTED_KEY) === orderNumber;
+  } catch {
+    return false;
+  }
+}
+
+export function markOrderDeducted(orderNumber: string): void {
+  try {
+    window.sessionStorage.setItem(DEDUCTED_KEY, orderNumber);
+  } catch {
+    // Sin almacenamiento: la confirmación usa su propia marca en memoria.
   }
 }

@@ -12,3 +12,8 @@ export function buildWhatsAppUrl(
 export function whatsAppChatUrl(phone: string = siteConfig.contact.whatsappNumber): string {
   return `https://wa.me/${phone}`;
 }
+
+/** Saludo predefinido para consultas generales (menú móvil y página de contacto). */
+export function whatsAppConsultUrl(): string {
+  return buildWhatsAppUrl(`Hola ${siteConfig.name}, quisiera realizar una consulta.`);
+}

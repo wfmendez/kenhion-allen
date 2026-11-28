@@ -10,7 +10,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/dialog';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/cn';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { whatsAppConsultUrl } from '@/lib/whatsapp';
 import { Logo } from './logo';
 
 /**
@@ -74,13 +74,7 @@ export function Header({ actions }: { actions?: ReactNode }) {
             <p className="font-script text-3xl">
               <span className="text-gold-gradient">{siteConfig.slogan}</span>
             </p>
-            <ButtonLink
-              href={buildWhatsAppUrl(`Hola ${siteConfig.name}, quisiera realizar una consulta.`)}
-              external
-              variant="whatsapp"
-              size="lg"
-              fullWidth
-            >
+            <ButtonLink href={whatsAppConsultUrl()} external variant="whatsapp" size="lg" fullWidth>
               <Icon name="whatsapp" size={18} /> Escribir por WhatsApp
             </ButtonLink>
             <p className="text-xs text-fg-subtle">
