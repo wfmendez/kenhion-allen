@@ -15,3 +15,8 @@ export const galleryPath = '/galeria';
 export const aboutPath = '/nosotros';
 export const faqPath = '/preguntas-frecuentes';
 export const contactPath = '/contacto';
+/** Imágenes para compartir (Open Graph), generadas en el build por Route Handlers. */
+export const ogSitePath = '/og/sitio';
+export const ogShopPath = '/og/tienda';
+export const ogCollectionPath = (slug: CollectionSlug) => `/og/coleccion/${slug}`;
+export const ogProductPath = (slug: string) => `/og/producto/${slug}`;

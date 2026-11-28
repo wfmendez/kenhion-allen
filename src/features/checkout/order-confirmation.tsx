@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { BrandEmblem } from '@/components/layout/brand-emblem';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -9,7 +9,7 @@ import { useToast } from '@/components/ui/toast';
 import { siteConfig } from '@/config/site';
 import { useCart } from '@/features/cart/cart-context';
 import { CartTotalsList } from '@/features/cart/cart-summary';
-import { downloadInvoice } from '@/features/invoice/generate-invoice';
+import { downloadInvoice, prepareInvoice } from '@/features/invoice/generate-invoice';
 import { cn } from '@/lib/cn';
 import { formatUnits } from '@/lib/format-list';
 import { formatUSD } from '@/lib/money';
@@ -87,6 +87,17 @@ function ConfirmedOrder({ order }: { order: Order }) {
   const [sent, setSent] = useState(false);
   // Marca en memoria por si no hay sessionStorage (ver wasOrderDeducted).
   const deducted = useRef(false);
+
+  useEffect(() => {
+    // El PDF se prepara cuando el navegador queda libre, antes de que el cliente lo pida.
+    const prepare = () => void prepareInvoice(order).catch(() => {});
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(prepare, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(prepare, 1000);
+    return () => clearTimeout(id);
+  }, [order]);
 
   const handleDownload = async () => {
     setDownloading(true);

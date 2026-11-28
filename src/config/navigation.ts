@@ -13,7 +13,7 @@ export interface NavItem {
   href: string;
 }
 
-/** Navegación principal (header, menú móvil y sitemap). */
+/** Navegación principal del header y del menú móvil. */
 export const mainNav: NavItem[] = [
   { label: 'Inicio', href: homePath },
   { label: 'Tienda', href: shopPath },
@@ -36,7 +36,7 @@ export const shopNav: NavItem[] = [
   { label: 'Dama', href: `${shopPath}?genero=dama` },
 ];
 
-/** Marca como activo el enlace exacto o cualquier subruta ("/tienda" en "/tienda/pod"). */
+/** Marca como activo el enlace exacto o cualquier subruta ("/tienda" en "/tienda/ka-elite"). */
 export function isActivePath(pathname: string, href: string): boolean {
   if (href === homePath) return pathname === homePath;
   return pathname === href || pathname.startsWith(`${href}/`);

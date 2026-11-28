@@ -1,18 +1,33 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/ui/icon';
+import { JsonLd } from '@/components/seo/json-ld';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { siteConfig } from '@/config/site';
 import { homeGallery } from '@/data/gallery';
 import { services } from '@/data/services';
 import { ProductGrid } from '@/features/product/product-card';
 import { PHOTO_QUALITY } from '@/lib/images';
 import { getCollections, getProducts } from '@/lib/repositories/product-repository';
 import { galleryPath, productPath, shopPath } from '@/lib/routes';
+import { homeDescription, pageMetadata } from '@/lib/seo/metadata';
+import { homeJsonLd } from '@/lib/structured-data';
 import { Hero } from '@/sections/hero';
 import { ServicesGrid } from '@/sections/services-grid';
 import { TrustStrip } from '@/sections/trust-strip';
 import { WholesaleBanner } from '@/sections/wholesale-banner';
+
+const homeTitle = `${siteConfig.name} | ${siteConfig.slogan}`;
+
+// La home no tenía canonical. Se declara aquí y no en el layout (lo heredarían la 404 y el carrito).
+export const metadata: Metadata = pageMetadata({
+  path: '/',
+  title: { absolute: homeTitle },
+  ogTitle: homeTitle,
+  description: homeDescription,
+});
 
 /** Enlace de cabecera de sección: display dorado con chevron, alineado a la derecha del título. */
 function SectionLink({ href, children }: { href: string; children: ReactNode }) {
@@ -41,6 +56,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={homeJsonLd()} />
       <Hero />
       <TrustStrip />
 

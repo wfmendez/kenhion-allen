@@ -56,6 +56,7 @@ test('rutas inexistentes muestran el 404 de la marca', async ({ page }) => {
   const response = await page.goto('/no-existe');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Esta página no existe' })).toBeVisible();
+  await expect(page).toHaveTitle('Página no encontrada | Kenhion Allen');
   await expectNoHorizontalScroll(page);
   await expectNoA11yViolations(page);
 });
@@ -86,6 +87,18 @@ test('ninguna página pide imágenes al sitio anterior ni a Unsplash', async ({ 
   expect(external).toEqual([]);
 });
 
+test('las respuestas llevan cabeceras de seguridad', async ({ request }) => {
+  for (const path of ['/', '/producto/short-de-caballero', '/checkout']) {
+    const headers = (await request.get(path)).headers();
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['x-frame-options']).toBe('DENY');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+    expect(headers['permissions-policy']).toContain('camera=()');
+    expect(headers['x-powered-by']).toBeUndefined();
+  }
+});
+
 test('sitemap y robots están disponibles', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
@@ -95,7 +108,9 @@ test('sitemap y robots están disponibles', async ({ request }) => {
   expect(xml).toContain('/tienda/ka-elite');
 
   const robots = await (await request.get('/robots.txt')).text();
-  expect(robots).toContain('Disallow: /checkout');
+  expect(robots).toContain('Disallow: /dev/');
+  // Carrito y checkout llevan noindex: si robots.txt los bloqueara, Google no podría leerlo.
+  expect(robots).not.toContain('Disallow: /checkout');
 });
 
 test('la navegación principal funciona (menú móvil o de escritorio)', async ({
