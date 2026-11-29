@@ -1,4 +1,4 @@
-import { Great_Vibes, Inter, Montserrat } from 'next/font/google';
+import { Inter, Montserrat, Pinyon_Script } from 'next/font/google';
 
 export const inter = Inter({
   subsets: ['latin'],
@@ -14,16 +14,11 @@ export const montserrat = Montserrat({
 });
 
 /**
- * Fuente script PROVISIONAL. La oficial es Sloop Script Pro (licencia pendiente).
- * Al tener los .woff2, reemplazar por:
- *   import localFont from 'next/font/local';
- *   export const brandScript = localFont({
- *     src: './fonts/SloopScriptPro-Regular.woff2',
- *     variable: '--font-brand-script',
- *     display: 'swap',
- *   });
+ * Fuente script de marca: Pinyon Script (Google Fonts, licencia OFL), elegida por el cliente
+ * como alternativa gratuita a Sloop Script Pro (ADR 0006). Las imágenes para compartir usan
+ * la misma fuente en TTF (src/assets/og/PinyonScript-Regular.ttf).
  */
-export const brandScript = Great_Vibes({
+export const brandScript = Pinyon_Script({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-brand-script',

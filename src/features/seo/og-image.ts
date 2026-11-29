@@ -21,7 +21,7 @@ import { photoDigest } from './photo-digest';
  * de src/assets/og/.
  */
 export const OG_SIZE = { width: 1200, height: 630 } as const;
-export const OG_DESIGN_VERSION = 1;
+export const OG_DESIGN_VERSION = 2;
 
 export interface OgImage {
   url: string;

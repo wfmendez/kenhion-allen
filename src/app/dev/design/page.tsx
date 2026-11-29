@@ -53,7 +53,7 @@ export default async function DesignSystemPage() {
         </div>
         <p className="text-sm text-fg-subtle">
           Emblema redibujado a partir del logo oficial (falta el vector original). El nombre usa
-          Great Vibes hasta tener la licencia de Sloop Script Pro.
+          Pinyon Script, la alternativa gratuita a Sloop Script Pro elegida por el cliente.
         </p>
         <div className="card p-10 text-center">
           <p className="text-gold-gradient font-script text-6xl sm:text-7xl">{siteConfig.slogan}</p>

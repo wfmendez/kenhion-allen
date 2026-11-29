@@ -29,7 +29,7 @@
   /* Las variables --font-* las inyecta next/font desde el layout. */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  /* Provisional: Great Vibes. Se reemplaza por Sloop Script Pro al tener la licencia. */
+  /* Pinyon Script (gratuita, OFL), elegida en lugar de Sloop Script Pro. ADR 0006. */
   --font-script: var(--font-brand-script), cursive;
 
   /* Escala micro: 11px es el mínimo legible para etiquetas en mayúsculas. */

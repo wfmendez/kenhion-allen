@@ -28,25 +28,20 @@ Reglas de accesibilidad (WCAG AA):
 
 ## Tipografía
 
-| Rol                                     | Fuente                                          | Token          |
-| --------------------------------------- | ----------------------------------------------- | -------------- |
-| Marca (eslogan y titulares decorativos) | **Sloop Script Pro** (provisional: Great Vibes) | `font-script`  |
-| Títulos, botones, etiquetas             | Montserrat                                      | `font-display` |
-| Texto                                   | Inter                                           | `font-sans`    |
+| Rol                                     | Fuente                                           | Token          |
+| --------------------------------------- | ------------------------------------------------ | -------------- |
+| Marca (eslogan y titulares decorativos) | **Pinyon Script** (en lugar de Sloop Script Pro) | `font-script`  |
+| Títulos, botones, etiquetas             | Montserrat                                       | `font-display` |
+| Texto                                   | Inter                                            | `font-sans`    |
 
 La fuente script se usa solo en el nombre, el eslogan y los titulares decorativos. No se usa en párrafos.
 
-### Pendiente: licencia de Sloop Script Pro
+### Pinyon Script en lugar de Sloop Script Pro
 
-Hay que comprar la licencia **Web** (webfont), no solo la Desktop. Un peso (Regular o Medium) es suficiente.
+El cliente prefirió una fuente gratuita a comprar la licencia web de Sloop Script Pro (noviembre 2026). Entre seis alternativas de Google Fonts eligió **Pinyon Script** (licencia OFL: libre para web, redes, impresos y logo), la más parecida por su caligrafía formal.
 
-- Type Network (distribuidor oficial): https://store.typenetwork.com/foundry/liptonletterdesign/fonts/sloop-script-pro
-- MyFonts: https://www.myfonts.com/collections/sloop-script-pro-font-lipton-letter-design
-- I Love Typography: https://fonts.ilovetypography.com/fonts/richardlipton/sloop-script-pro
-
-Con el archivo `.woff2` en mano, se reemplaza `brandScript` en `src/styles/fonts.ts` usando `next/font/local`. El comentario del archivo tiene el código listo.
-
-Las imágenes para compartir (`src/features/seo/`) dibujan el eslogan con la misma script, pero el generador no lee `.woff2`: al comprar la licencia, pedir también el archivo **TTF u OTF**, reemplazar `src/assets/og/GreatVibes-Regular.ttf` y subir `OG_DESIGN_VERSION` (ADR 0008).
+- Web: `brandScript` en `src/styles/fonts.ts` (`next/font/google`).
+- Imágenes para compartir: `src/assets/og/PinyonScript-Regular.ttf` con su `OFL-PinyonScript.txt`. Si se cambia la fuente, hay que reemplazar ese TTF y subir `OG_DESIGN_VERSION` (ADR 0008).
 
 ## Logo
 

@@ -28,12 +28,12 @@ async function font(file: string, name: string, weight: OgFont['weight']): Promi
 
 let fonts: Promise<OgFont[]> | null = null;
 
-/** Montserrat (títulos) y la script provisional de marca (ADR 0006). Se leen una sola vez. */
+/** Montserrat (títulos) y la script de marca, Pinyon Script (ADR 0006). Se leen una sola vez. */
 export function loadOgFonts(): Promise<OgFont[]> {
   fonts ??= Promise.all([
     font('Montserrat-ExtraBold.ttf', 'Montserrat', 800),
     font('Montserrat-SemiBold.ttf', 'Montserrat', 600),
-    font('GreatVibes-Regular.ttf', 'Brand Script', 400),
+    font('PinyonScript-Regular.ttf', 'Brand Script', 400),
   ]);
   return fonts;
 }
