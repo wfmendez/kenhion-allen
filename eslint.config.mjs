@@ -8,6 +8,7 @@ export default defineConfig([
   ...nextTs,
   prettier,
   globalIgnores([
+    '.claude/worktrees/**',
     '.next/**',
     'node_modules/**',
     'coverage/**',
