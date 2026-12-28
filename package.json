@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.37",
-    "@react-pdf/renderer": "^4.9.0",
+    "@react-pdf/renderer": "^4.9.2",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
