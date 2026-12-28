@@ -54,7 +54,7 @@ El cliente prefirió una fuente gratuita a comprar la licencia web de Sloop Scri
 
 No se inventan: hasta recibirlos, el sitio y los datos estructurados los omiten.
 
-- Logo en vector (.SVG/.AI/.PDF) y licencia de Sloop Script Pro (ver arriba).
+- Logo en vector (.SVG/.AI/.PDF) (ver arriba).
 - RIF y dirección fiscal de la tienda, y datos de pago.
 - Validación de la guía de tallas y de los colores disponibles por prenda.
 - Costos y tiempos de envío.

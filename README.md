@@ -82,7 +82,7 @@ Reglas principales (detalle en [CONTRIBUTING.md](CONTRIBUTING.md)):
 Cada PR corre en GitHub Actions (`.github/workflows/ci.yml`):
 
 1. Tipos, lint, formato y tests unitarios con cobertura.
-2. Build + Playwright (escritorio y móvil) + axe (WCAG 2.1 AA).
+2. Build + Playwright (escritorio y móvil) + axe (WCAG 2.2 AA).
 3. Lighthouse: accesibilidad ≥ 95 y SEO ≥ 90 son obligatorios; rendimiento y buenas prácticas generan aviso.
 
 Dependabot abre PRs semanales de dependencias.
@@ -90,11 +90,8 @@ Dependabot abre PRs semanales de dependencias.
 ## SEO y vista previa al compartir
 
 - **Dominio canónico:** `https://kenhionallen.com` (sin www), fijo en `src/config/site.ts`. Las previsualizaciones llevan `noindex`. No definas `NEXT_PUBLIC_SITE_URL` en Vercel: si apunta a localhost, a http o a `*.vercel.app`, el build de producción falla a propósito.
-- **Redirigir www (pendiente, se hace fuera del código):** hoy `www.kenhionallen.com` no existe en el DNS, así que quien la escriba no llega a la tienda.
-  1. En el proveedor del dominio, crea el registro `CNAME` `www` con el destino que muestre Vercel al agregar el dominio (por ejemplo `cname.vercel-dns.com`).
-  2. En Vercel → Project → Settings → Domains, agrega `www.kenhionallen.com` y elige redirigir con **308** a `kenhionallen.com`.
-  3. `kenhion-allen.vercel.app` hoy responde 404: si ya no está asignado al proyecto, no hace falta recuperarlo (nada lo enlaza tras este cambio). Si Vercel permite volver a agregarlo, que redirija igual a `kenhionallen.com`.
-  4. Actualiza la página del repo en GitHub, que aún apunta a la URL vieja: `gh repo edit --homepage https://kenhionallen.com`.
+- **Redirección de www:** `www.kenhionallen.com` redirige con **308** a `kenhionallen.com` (comprobado en diciembre de 2026). Se configura fuera del código: registro `CNAME` `www` en el DNS y redirección en Vercel → Project → Settings → Domains.
+- **Dirección antigua:** `kenhion-allen.vercel.app` responde 404 y nada del sitio la enlaza, así que no hace falta recuperarla.
 - **Qué publica el sitio:** `/sitemap.xml` (con las fotos de cada producto), `/robots.txt`, canonical y Open Graph completo en cada página, imágenes para compartir de 1200x630 en `/og/*`, favicon ICO/PNG, `/manifest.webmanifest` y datos estructurados (WebSite + OnlineStore en la home, Product en cada ficha).
 - **Registrar el dominio en buscadores:** en [Google Search Console](https://search.google.com/search-console) crea una propiedad de **dominio** para `kenhionallen.com`, verifícala con el registro TXT que te da Google en el DNS y envía `https://kenhionallen.com/sitemap.xml` en «Sitemaps». En [Bing Webmaster Tools](https://www.bing.com/webmasters) puedes importar la propiedad desde Search Console. Si prefieres verificar con etiqueta HTML, define `GOOGLE_SITE_VERIFICATION` y/o `BING_SITE_VERIFICATION` en Vercel (solo el valor de `content`) y vuelve a desplegar.
 - **Imágenes para compartir:** se generan en el build (`src/features/seo/`). Su URL lleva `?v=` con una huella de lo que dibujan (datos, contenido de cada foto, colores y emblema), así que al cambiar un precio o reemplazar una foto, aunque conserve el nombre, la URL cambia sola. Si cambias el diseño (`og-cards.tsx`) o las fuentes de `src/assets/og/`, sube `OG_DESIGN_VERSION` en `og-image.ts`.
